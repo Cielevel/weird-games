@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#291852">
+<meta name="description" content="不用投币的搞怪游戏厅。挑个小游戏，把笑声开大一点。">
+<title>搞怪游戏厅</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23201938'/%3E%3Cpath fill='%23ffe444' d='M5 23Q6 3 24 3T43 22V44L34 39L24 45L14 39L5 44Z'/%3E%3Cpath stroke='%23201938' stroke-width='5' stroke-linecap='round' d='M16 15V20M31 15V20M18 28Q25 35 32 26' fill='none'/%3E%3C/svg%3E">
+<style>
+* {box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root {--ink:#201937;--cream:#fff8db;--cab:min(91vw,84dvh,1040px);--gap:calc(50vw - var(--cab)/2);color-scheme:light}
+body {margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;position:relative;isolation:isolate;overflow-x:hidden;background:#241647;color:var(--ink);font:800 16px/1.45 'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif}
+button,a {touch-action:manipulation;cursor:pointer;color:inherit;font:inherit;text-decoration:none}
+button {background:none;border:0;padding:0}
+a:focus-visible,button:focus-visible {outline:4px dashed white;outline-offset:5px;z-index:4}
+button:disabled {cursor:default}
+svg {display:block;overflow:visible}
+[hidden] {display:none!important}
+.room {position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 50% 20%,#71419c,#472373 53%,#21123e 100%)}
+.bricks {position:absolute;inset:0;width:100%;height:100%;opacity:.24}
+.floor {position:absolute;bottom:0;left:0;width:100%;height:17%;border-top:7px solid #241844;background:linear-gradient(#321855,#502583);perspective:300px;overflow:hidden;box-shadow:0 -7px 1px #fa73e432,0 -10px 0 #a250c4}
+.floor::after {content:'';position:absolute;inset:0 -150% -500%;transform:rotateX(62deg);transform-origin:top;background:linear-gradient(90deg,#8554b6 2px,transparent 3px) center top / 9dvh 9dvh,linear-gradient(#8554b6 2px,transparent 3px) center top / 9dvh 9dvh;opacity:.48}
+.neon {position:absolute;top:17%;width:min(56%,24dvh);max-height:65%;overflow:visible;stroke-width:8;fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 6px 1px #160d2c) drop-shadow(0 0 10px var(--glow))}
+.side {position:absolute;top:0;bottom:0;width:var(--gap);display:grid;justify-items:center}
+.left {left:0;--glow:#ff52ce}
+.right {right:0;--glow:#4cffea}
+.right .neon {top:30%;width:min(49%,20dvh)}
+main {width:var(--cab);position:relative;container-type:inline-size;isolation:isolate;margin:1dvh auto;user-select:none;-webkit-user-select:none}
+.plinth {position:absolute;bottom:-2.9cqw;left:-2%;width:104%;height:7cqw;border-radius:50%;background:#1c0e35aa;filter:blur(.6cqw);z-index:-1}
+h1 {margin:0;position:relative;z-index:2}
+.marquee {width:100%;height:auto;filter:drop-shadow(0 .7cqw 0 #22183a)}
+.sign-type {font-weight:1000;font-size:91px;text-anchor:middle;stroke-linejoin:round}
+.bulbs {animation:lights 1.32s steps(1) infinite}
+@keyframes lights {50%{opacity:.6}}
+.cabinet {position:relative;width:94%;margin:-3.4cqw auto -1cqw;padding:5.25cqw 4.25cqw 1.2cqw;border:1cqw solid var(--ink);border-bottom:0;border-radius:2.6cqw 2.6cqw 0 0;background:linear-gradient(90deg,#9864df 0 1%,#7855c7 1% 2%,#6241ab 2% 3%,#9572e2 3% 96.5%,#6241ab 96.5% 98%,#8060cf 98%);box-shadow:inset 0 3cqw 0 #533482,1.3cqw .5cqw 0 #1d123885}
+.bezel {position:relative;border:.84cqw solid var(--ink);background:#302446;padding:1.88cqw;border-radius:5.4cqw;box-shadow:inset .6cqw 1.1cqw 0 #180f2e,inset -.6cqw -.75cqw 0 #473259,0 .58cqw 0 #c5a0ff}
+.screen {overflow:hidden;position:relative;border-radius:3.65cqw;border:.55cqw solid #130e24;aspect-ratio:760/475;background:#4f778a}
+.game,.game img {display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .26s ease-out;transform-origin:50% 32%}
+.game:focus-visible {outline-offset:-9px;position:relative;z-index:2}
+.screen::after {content:'';position:absolute;inset:0;border-radius:3.1cqw;box-shadow:inset 0 .8cqw 1.2cqw #170b3240,inset 0 0 3cqw #2d2c4342;pointer-events:none;background:linear-gradient(117deg,transparent 14%,#fff2 14% 18%,transparent 18% 20%,#fff1 20% 21%,transparent 21%)}
+.select {position:absolute;top:50%;translate:0 -50%;background:var(--cream);border-radius:50%;border:.55cqw solid var(--ink);width:8cqw;height:8cqw;font-size:4.5cqw;display:grid;place-items:center;line-height:1;box-shadow:0 .45cqw 0 var(--ink)}
+#prev {left:-2.3cqw}#next {right:-2.3cqw}
+.readout {margin:1.63cqw 0 1.49cqw;display:flex;gap:2cqw;align-items:center;justify-content:center}
+.readout::before,.readout::after {content:'';width:9cqw;height:4.4cqw;background:repeating-linear-gradient(90deg,#382852 0 .92cqw,transparent .95cqw 1.95cqw);border-radius:1.5cqw;filter:drop-shadow(.18cqw .2cqw .01cqw #c7a0ff);transform:skew(-14deg)}
+.readout::after {transform:skew(14deg)}
+#notice {display:grid;place-items:center;min-height:5.45cqw;margin:0;flex:1;text-align:center;font-size:2.72cqw;letter-spacing:.039em;line-height:1.35;padding:.55cqw .5cqw .67cqw;background:#291e45;color:#ffefb1;border-radius:1.08cqw;box-shadow:inset 0 .39cqw 0 #1a1332,0 .27cqw 0 #be99eb;white-space:nowrap}
+.deck {position:relative;width:100%;margin:0 auto;height:17.2cqw;z-index:2;display:flex;align-items:center;justify-content:space-evenly;padding:0 4.2cqw 1.8cqw;gap:4.65cqw}
+.deck-bg {position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
+.stick {width:17cqw;height:15cqw;position:relative;flex-shrink:0;display:flex;justify-content:center;align-items:end;border-radius:2cqw}
+.stick svg {width:17cqw;pointer-events:none;translate:0 1cqw;overflow:visible}
+.handle {transform-origin:82px 116px;transform:rotate(-12deg);transition:transform .19s cubic-bezier(.19,1.31,.54,1)}
+.stick.kick .handle {animation:kick .48s cubic-bezier(.17,.83,.36,1) both}
+@keyframes kick {0%,100%{transform:rotate(-12deg)}27%{transform:rotate(25deg)}58%{transform:rotate(-22deg)}82%{transform:rotate(-5deg)}}
+#play,#copy {display:flex;align-items:center;justify-content:center;border-radius:9cqw;border:.73cqw solid var(--ink);position:relative;gap:.38em;height:11.3cqw;white-space:nowrap;line-height:1;flex-shrink:0;transition:translate .12s,filter .12s;-webkit-text-stroke:.04em;font-weight:1000;letter-spacing:.045em;background:var(--top);box-shadow:inset 0 .78cqw 0 var(--glint),inset 0 -1.2cqw var(--lower),0 .77cqw 0 var(--ink),0 1.35cqw 0 #4734789e;padding:0 .08em .14em}
+#play {font-size:5cqw;flex:1;--top:#ffde32;--lower:#f59121;--glint:#fff495}
+#copy {--top:#54efd7;--lower:#28abbe;--glint:#aefff4;height:9.6cqw;width:17cqw;font-size:3.19cqw;gap:.2em}
+#play svg,#copy svg {width:1em;height:1em;flex-shrink:0}
+#play:active,#copy:active {translate:0 .7cqw;filter:brightness(.96)}
+.base {display:block;width:100%;height:auto;margin:-2.2cqw auto 0;position:relative;z-index:1;filter:drop-shadow(0 .85cqw 0 #1c0d3b)}
+dialog {color:var(--ink);background:var(--cream);font-size:16px;max-width:92vw;width:430px;border:4px solid var(--ink);border-radius:22px;padding:24px;box-shadow:0 6px 0 var(--ink)}
+dialog::backdrop {background:#1f133bbf}
+dialog input {display:block;margin:12px auto 16px;padding:10px;font:15px/1.5 system-ui;border-radius:10px;border:2px solid var(--ink);width:100%;color:var(--ink);background:white}
+dialog button {float:right;border-radius:30px;border:3px solid var(--ink);background:#ffe546;padding:6px 20px}
+dialog button:focus-visible {outline-color:#5380ff}
+@media (hover:hover) {
+  #play:hover,#copy:hover {translate:0 -.45cqw;filter:brightness(1.07)}
+  .game:hover img {transform:scale(1.032)}
+  .stick:hover .handle {transform:rotate(3deg)}
+}
+@media (max-aspect-ratio: 6/5) { .neon {width:70%} }
+@media (max-aspect-ratio: 9/10) {
+  :root {--cab:min(91vw,74dvh)}
+  .side {display:none}
+  .screen {aspect-ratio:760 / 578}
+  #notice {font-size:3.05cqw;min-height:7cqw}
+  .deck {height:19cqw}
+  .readout::before,.readout::after {width:6.8cqw}
+  #play {height:13cqw}
+  #copy {height:11cqw}
+}
+@media (max-aspect-ratio: 3/4) {
+  :root {--cab:min(95vw,65dvh)}
+  .screen {aspect-ratio:760 / 683}
+  .deck {height:21cqw;gap:2.6cqw}
+  .readout {margin:2.3cqw 0 2.4cqw;gap:1.2cqw}
+  #notice {font-size:3.39cqw;min-height:8.2cqw}
+  .readout::before,.readout::after {width:5.1cqw}
+  #play {height:14.6cqw;font-size:5.63cqw}
+  #copy {height:13cqw;width:18.5cqw;font-size:3.64cqw}
+  #play,#copy {border-width:.95cqw}
+  .marquee {transform:scaleY(1.12);transform-origin:bottom}
+  .floor {height:21%}
+  .plinth {height:8cqw}
+}
+@media (max-aspect-ratio: 11/20) {
+  .side {display:grid;width:22vw;top:1.7%;height:11%;overflow:hidden}
+  .neon,.right .neon {top:0;width:64%}
+  .right .neon {width:52%}
+  .left {left:14%}
+  .right {right:14%}
+}
+@media (max-height:500px) and (orientation:landscape) {
+  :root {--cab: min(80vw, 88dvh)}
+  .screen {aspect-ratio:760/421}
+  .deck {height:16.7cqw}
+  .readout {margin:1.4cqw 0}
+  #notice {font-size:3.05cqw;min-height:6.7cqw}
+  #copy {height:11cqw}
+}
+@media (prefers-reduced-motion:reduce) {*,*::after,*::before {animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="room" aria-hidden="true">
+  <svg class="bricks"><defs><pattern id="wall" patternUnits="userSpaceOnUse" width="148" height="68"><path stroke="#170f37" stroke-width="5" fill="none" d="M0 0h148M0 34h148M0 68h148M0 0v34m74 0v34M148 0v34"/><path d="M3 4h142M0 38h70m8 0h70" stroke="#a274d6" stroke-width="2"/></pattern></defs><rect width="100%" height="100%" fill="url(#wall)"/></svg>
+  <div class="side left">
+    <svg class="neon" viewBox="0 0 230 420">
+      <g transform="rotate(-12 115 117)">
+        <path stroke="#ff68d0" d="M26 71H66V51H107V71H128V51H168V71H189V131H169V151H149V171H128V191H106V171H86V151H66V131H46V111H26Z"/>
+        <path stroke="#ffb9ee" d="M49 91h21m20 39 19 19m-39-36h1"/>
+      </g>
+      <g stroke="#ffdd68" stroke-width="6"><path d="M196 23v29m-15-14h30M39 176v36m-17-17h34"/><circle cx="29" cy="34" r="6"/></g>
+      <path stroke="#87fdff" stroke-width="7" d="M91 321q31-29 51 3t48-5"/>
+    </svg>
+  </div>
+  <div class="side right">
+    <svg class="neon" viewBox="0 0 218 430">
+      <g stroke="#74fffc"><path transform="rotate(14 99 169)" d="M85 60h81l-57 84 62-9-114 134 29-95-55 7Z"/><path d="M20 101 3 89m33-13L25 55m160 92 20 4m-32 23 19 16"/></g>
+      <g stroke="#ffa8f8" stroke-width="6"><path d="M42 301v32m-16-16h32m107-75v26m-13-13h26"/><circle cx="137" cy="371" r="9"/></g>
+    </svg>
+  </div>
+  <div class="floor"></div>
+</div>
+<main aria-label="街机选游戏">
+  <div class="plinth"></div>
+  <h1 aria-label="搞怪游戏厅">
+    <svg class="marquee" viewBox="0 0 800 173" stroke="#201937" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <defs>
+        <linearGradient id="paint" x2="0" y2="1"><stop stop-color="#ff855b"/><stop offset=".21" stop-color="#ff5c52"/><stop offset=".94" stop-color="#eb365c"/></linearGradient>
+        <pattern id="lamp" width="34" height="21" patternUnits="userSpaceOnUse"><circle cx="17" cy="10.5" r="9.3" stroke="none" fill="#ffb428"/><circle cx="17" cy="10.5" r="6.4" stroke="none" fill="#fffcd9"/></pattern>
+        <g id="words" class="sign-type"><text x="213" y="115" transform="rotate(-8 213 87)">搞</text><text x="305" y="111" transform="rotate(4 305 78)">怪</text><text x="403" y="114" transform="rotate(-5 403 89)">游</text><text x="494" y="113" transform="rotate(5 494 77)">戏</text><text x="585" y="116" transform="rotate(8 585 89)">厅</text></g>
+        <path id="twinkle" d="M0-15Q3-4 14 0Q3 4 0 15-3 4-14 0-3-4 0-15Z" fill="#fff7a9" stroke-width="3.5"/>
+      </defs>
+      <path d="M16 70Q16 39 47 38H751Q784 40 784 66L796 136Q796 168 770 168H31Q4 168 4 135Z" fill="#ad2859"/>
+      <path d="M18 33Q20 7 48 7H752Q780 7 782 35L796 121Q798 153 764 153H36Q1 153 5 120Z" fill="url(#paint)"/>
+      <path stroke="#ffad76" d="M17 103 27 35Q29 17 47 17H753Q770 17 774 36L784 100" fill="none"/>
+      <path d="M40 40h718l12 84H28Z" stroke-width="4.4" fill="#db3355" stroke="#b3294c"/>
+      <g class="bulbs" fill="url(#lamp)" stroke="none"><rect x="34" y="12" width="735" height="18" transform="translate(0 11)"/><rect x="27" y="127" width="747" height="19" transform="translate(0 1)"/></g>
+      <g stroke-width="6" transform="translate(39 28) rotate(-10 55 54)">
+        <path d="M5 109V57Q4 3 56 2 108 4 107 58v51L83 91 57 110 31 93Z" fill="#59ecd9"/>
+        <path d="M17 39Q24 20 45 17" stroke="#e0fff0" fill="none"/>
+        <ellipse cx="39" cy="42" rx="15" ry="21" fill="white" stroke-width="4"/><ellipse cx="73" cy="37" rx="14" ry="21" fill="white" stroke-width="4"/>
+        <path d="M44 37v8m34-12v7" stroke-width="8"/>
+        <path d="M35 67Q64 73 83 57 80 92 56 88 45 87 35 67Z" fill="#4a2248" stroke-width="4.5"/>
+        <path d="M56 77q23-12 33 5t-15 16Q59 98 56 77Z" fill="#ff8297" stroke-width="4"/>
+        <path d="m69 77 5 7" stroke-width="3"/>
+        <path d="M15 61h9m64-7h8" stroke="#ff85ac"/>
+      </g>
+      <g transform="translate(703 85) rotate(12)">
+        <path d="M-48 43Q-65 42-56 12L-44-25Q-38-44-15-36H14Q42-43 47-20L59 21Q65 50 39 44L20 25H-19Z" fill="#593c93" stroke-width="6"/>
+        <path d="M-47 36Q-60 29-52 9L-41-25Q-37-43-13-35H17Q37-42 45-21L55 14Q63 41 41 36L19 14H-20Z" fill="#fff8db" stroke-width="5"/>
+        <path d="M-26-18V4M-37-7h22" stroke-width="9"/>
+        <circle r="7" cx="29" cy="-17" fill="#ff5e71" stroke-width="3"/><circle r="7" cx="15" cy="-3" fill="#00cebd" stroke-width="3"/>
+        <path d="m-49-39-16-4m26-10-7-12m91 19 16-11" stroke="#fff086" stroke-width="6"/>
+      </g>
+      <use href="#words" fill="#201937" stroke-width="17" y="7"/>
+      <use href="#words" fill="#fff2c0" stroke-width="15"/>
+      <use href="#words" fill="#ffdfa2" stroke="#ffdfa2" stroke-width="3" y="3"/>
+      <use href="#words" fill="#fffbe1" stroke="#fffbe1" stroke-width="3.1"/>
+      <use href="#twinkle" x="162" y="51"/><use href="#twinkle" x="636" y="121"/>
+    </svg>
+  </h1>
+  <section class="cabinet" aria-label="游戏选择">
+    <div class="bezel">
+      <div class="screen">
+        <a class="game" href="./fart-king/" data-hint="趁电梯里有噪音，偷偷放个屁！"><img alt="电梯放屁王" src="./fart-king/cover.svg" draggable="false"></a>
+      </div>
+      <button class="select" id="prev" aria-label="上一个游戏" hidden>◀</button>
+      <button class="select" id="next" aria-label="下一个游戏" hidden>▶</button>
+    </div>
+    <div class="readout"><p id="notice" role="status" aria-live="polite">趁电梯里有噪音，偷偷放个屁！</p></div>
+  </section>
+  <nav class="deck" aria-label="街机控制台">
+    <svg class="deck-bg" viewBox="0 0 800 140" preserveAspectRatio="none" fill="none" stroke="#201937" stroke-width="8" stroke-linejoin="round" aria-hidden="true">
+      <path d="M28 6H772L796 104Q797 133 771 133H29Q3 133 4 104Z" fill="#9879eb"/>
+      <path d="M36 17H765" stroke="#c3a6ff" stroke-linecap="round"/>
+      <path d="M11 104q1 21 19 21h740q19 0 19-21" stroke="#7555bd" stroke-width="9"/>
+      <path stroke="#7953bd" d="M199 16 180 118M602 16 621 118"/>
+    </svg>
+    <button id="stick" class="stick" aria-label="摇一下摇杆" title="摇一下试试">
+      <svg viewBox="0 0 164 156" fill="none" stroke="#201937" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <ellipse cx="82" cy="127" rx="64" ry="26" fill="#714ab7" stroke="none"/>
+        <ellipse cx="82" cy="119" rx="56" ry="23" fill="#4c385f"/>
+        <ellipse cx="82" cy="111" rx="54" ry="21" fill="#6f5b86" stroke-width="6"/>
+        <ellipse cx="82" cy="111" rx="32" ry="12" fill="#201937" stroke-width="5"/>
+        <g class="handle">
+          <path d="M68 40h28v70q-12 9-28 1Z" fill="#a2a8cb"/>
+          <path d="M76 66v40" stroke="#fff5eb" stroke-width="6"/>
+          <circle cx="82" cy="41" r="43" fill="#c62859"/>
+          <ellipse cx="79" cy="34" rx="36" ry="32" stroke="none" fill="#ff5157"/>
+          <path d="M56 30q4-12 17-14" stroke="#ffe6d7" stroke-width="9"/>
+          <circle cx="85" cy="16" r="3" fill="#fff5d1" stroke="none"/>
+        </g>
+      </svg>
+    </button>
+    <a id="play" href="./fart-king/"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M6 4Q6 0 10 2L29 14Q32 16 29 18L10 30Q6 32 6 27Z"/></svg>开始游戏</a>
+    <button id="copy" aria-label="复制游戏链接" title="复制游戏链接"><svg viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M13 10l4-4a7 7 0 1 1 10 10l-4 4M19 22l-4 4a7 7 0 1 1-10-10l4-4m2 9 10-10"/></svg>分享</button>
+  </nav>
+  <svg class="base" viewBox="0 0 800 73" fill="none" stroke="#201937" stroke-width="8" stroke-linejoin="round" aria-hidden="true">
+    <path d="M5 2h790v35q0 29-28 29H34Q5 66 5 37Z" fill="#654198"/>
+    <path d="M48 36h232m238 0h233" stroke="#fc6979" stroke-width="10"/>
+    <path d="M48 48h232m238 0h233" stroke="#ffdc43" stroke-width="6"/>
+    <g stroke-width="5"><circle cx="26" cy="40" r="7" fill="#9e94c3"/><circle cx="773" cy="40" r="7" fill="#9e94c3"/>
+      <rect x="304" y="19" width="192" height="38" rx="10" fill="#352545"/><path stroke="#170f26" stroke-width="10" stroke-linecap="round" d="M375 39h93"/>
+      <rect x="317" y="28" width="38" height="20" rx="4" fill="#ff664e" stroke-width="3"/><path d="M322 33h28" stroke="#ffdb65" stroke-width="3"/>
+    </g>
+  </svg>
+</main>
+<dialog><form method="dialog"><label for="link">复制这个链接，发给朋友一起玩。</label><input readonly id="link" type="text"><button>知道了</button></form></dialog>
+<script>
+  const games = [...document.querySelectorAll('.game')];
+  const stick = document.querySelector('#stick');
+  const notice = document.querySelector('#notice');
+  const play = document.querySelector('#play');
+  const prev = document.querySelector('#prev');
+  const next = document.querySelector('#next');
+  const lines = ['别摇了，我昨天吃了八个红薯。','摇杆：我只是个通马桶的。','本机免费，笑出声算投币。','小声点，隔壁的鱼睡着了。','再摇一下，就再说一遍。'];
+  let index = 0, quip = 0, timeout;
+  const shareLinks = games.map(a => new URL(a.getAttribute('href'), 'https://cielevel.github.io/weird-games/').href);
+  if (location.protocol === 'file:') for (const a of games) a.href += 'index.html';
+  function select(i) {
+    clearTimeout(timeout);
+    index = (i + games.length) % games.length;
+    games.forEach((a, k) => a.hidden = k !== index);
+    play.href = games[index].href;
+    play.setAttribute('aria-label', '开始游戏：' + games[index].querySelector('img').alt);
+    notice.textContent = games[index].dataset.hint;
+  }
+  function msg(text) {
+    clearTimeout(timeout);
+    notice.textContent = text;
+    timeout = setTimeout(() => notice.textContent = games[index].dataset.hint, 2200);
+  }
+  select(0);
+  if (games.length > 1) {
+    prev.hidden = next.hidden = false;
+    prev.onclick = () => select(index - 1);
+    next.onclick = () => select(index + 1);
+    stick.setAttribute('aria-label', '切换游戏');
+  }
+  stick.onclick = () => {
+    stick.classList.remove('kick');
+    void stick.offsetWidth;
+    stick.classList.add('kick');
+    if (games.length > 1) select(index + 1);
+    else msg(lines[quip++ % lines.length]);
+  };
+  const dialog = document.querySelector('dialog');
+  document.querySelector('#copy').onclick = async () => {
+    const url = shareLinks[index];
+    try {
+      await navigator.clipboard.writeText(url);
+      msg('链接已复制，快发给你的搭子！');
+    } catch {
+      document.querySelector('#link').value = url;
+      dialog.showModal();
+      document.querySelector('#link').select();
+    }
+  };
+  document.addEventListener('keydown', e => {
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || dialog.open || e.target.closest('button, a, input')) return;
+    if (e.code === 'Space' || e.code === 'Enter') {e.preventDefault();play.click();}
+    if (games.length > 1 && e.code === 'ArrowLeft') select(index - 1);
+    if (games.length > 1 && e.code === 'ArrowRight') select(index + 1);
+  });
+</script>
+</body>
+</html>

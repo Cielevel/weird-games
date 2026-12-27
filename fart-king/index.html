@@ -1,0 +1,2234 @@
+<!doctype html>
+<!-- fart-king:gallery -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#80c8d0">
+  <title>电梯放屁王</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%0A%20%20%3Cg%20stroke%3D%22%23252237%22%20stroke-width%3D%224.5%22%20stroke-linejoin%3D%22round%22%3E%0A%20%20%20%20%3Cpath%20fill%3D%22%23ff9ca1%22%20d%3D%22M14%2030Q-6-3%2027%2013Q40%209%2053%2013Q86-3%2066%2030Q89%2073%2040%2073Q-9%2073%2014%2030Z%22%2F%3E%0A%20%20%20%20%3Ccircle%20fill%3D%22%23fff%22%20cx%3D%2226%22%20cy%3D%2236%22%20r%3D%2211%22%2F%3E%3Ccircle%20fill%3D%22%23fff%22%20cx%3D%2254%22%20cy%3D%2236%22%20r%3D%2211%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M29%2034v3m22-3v3%22%20stroke-linecap%3D%22round%22%20stroke-width%3D%227%22%2F%3E%0A%20%20%20%20%3Cellipse%20cx%3D%2240%22%20cy%3D%2252%22%20rx%3D%2221%22%20ry%3D%2213%22%20fill%3D%22%23ff7189%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M32%2049v6m16-6v6%22%20stroke-linecap%3D%22round%22%20stroke-width%3D%226%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A">
+  <style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+:root {
+  --ink: #252237;
+  --cream: #fffbed;
+  --yellow: #ffda2c;
+  --lime: #b1ed68;
+  --orange: #ffa634;
+  --red: #ff687c;
+  --u: min(.111112dvh, .139vw);
+  --edge: max(2px, calc(4.7 * var(--u)));
+  --press: max(3px, calc(5 * var(--u)));
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft Yahei', 'Noto Sans CJK SC', system-ui, sans-serif;
+  font-synthesis: weight;
+  color: var(--ink);
+  background: #70b3c3;
+  font-weight: 800;
+}
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+body { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+button, input { color: inherit; font: inherit; letter-spacing: inherit; }
+button { cursor: pointer; border: 0; padding: 0; touch-action: manipulation; background: none; line-height: 1; }
+button:focus-visible { outline: max(3px, calc(5 * var(--u))) dashed white; outline-offset: 6px; }
+h1, h2, p { margin: 0; }
+[hidden], #game:not([data-mode="home"]) .home-ui, #game:not([data-mode="ride"]) .ride-ui,
+#game:not([data-mode="result"]) .result-ui, #game:is([data-mode="finale"],[data-mode="result"]) .topbar { display: none !important; }
+.sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; white-space: nowrap; overflow: hidden; }
+#game { position: relative; width: 100%; height: 100%; height: 100dvh; overflow: hidden; isolation: isolate; touch-action: none; }
+#stage, #lift, #fx { width: 100%; height: 100%; position: absolute; inset: 0; display: block; }
+#fx { pointer-events: none; }
+#game[data-mode="home"] .actor { cursor: pointer; }
+.expression, #pig:not([data-face="tense"]) .tension { display: none; }
+#pig[data-face="tense"] .tense, #pig[data-face="ecstasy"] .ecstasy,
+#pig[data-face="busted"] .busted, #pig[data-face="smug"] .smug { display: initial; }
+#cat:not([data-face="still"]) .cat-normal, #cat:not([data-face="shock"]) .cat-wow,
+#cat:not([data-face="loud"]) .cat-squint, #cat[data-face="still"] .cat-open,
+#cat:not([data-face="still"]) .cat-mouth, #goose:not([data-face="still"]) .goose-normal,
+#goose:not([data-face="shock"]) .goose-wow, #goose:not([data-face="loud"]) .goose-squint,
+#goose[data-face="still"] .beak-open, #goose:not([data-face="still"]) .beak-closed { display: none; }
+#upLight { animation: going-up 1.4s steps(1) infinite; }
+@keyframes going-up { 0%, 100% { opacity: 1; } 81% { opacity: .23; } }
+.icon, [data-icon] { width: 1em; height: 1em; display: inline-flex; vertical-align: middle; flex-shrink: 0; }
+.topbar {
+  position: absolute; inset: max(env(safe-area-inset-top), 3.2%) max(env(safe-area-inset-right), 2.45%) auto max(env(safe-area-inset-left), 2.45%);
+  z-index: 3; display: flex; align-items: center; justify-content: space-between;
+  --size: max(40px, calc(60 * var(--u))); pointer-events: none;
+}
+.topbar > * { pointer-events: auto; }
+.tools { display: flex; gap: calc(var(--size) * .25); align-items: center; }
+.round, .chip {
+  height: var(--size); display: inline-flex; align-items: center; justify-content: center;
+  background: var(--cream); border: max(2.5px, calc(.065 * var(--size))) solid var(--ink);
+  border-radius: 100px; box-shadow: 0 calc(.06 * var(--size)) 0 var(--ink), inset 0 calc(-.08 * var(--size)) 0 #dededb;
+  transition: translate .12s, box-shadow .12s;
+}
+.round { width: var(--size); font-size: calc(var(--size) * .535); padding-bottom: calc(.054 * var(--size)); }
+.chip {
+  padding: 0 calc(var(--size) * .36) calc(.05 * var(--size)) calc(var(--size) * .2);
+  font-size: calc(.346 * var(--size)); font-weight: 900; -webkit-text-stroke: .03em;
+  gap: calc(var(--size) * .15); font-variant-numeric: tabular-nums;
+}
+.chip .icon { width: 100%; height: 100%; }
+.chip [data-icon] { font-size: 1.7em; transform: rotate(-9deg); }
+.chip b { font-size: 1.32em; font-family: 'Arial Rounded MT Bold', 'Arial Black', system-ui, sans-serif; font-weight: 1000; }
+@media (hover:hover) {
+  button.chip:hover, .round:hover { translate: 0 -2px; background: white; }
+  .action:hover { translate: 0 calc(-3 * var(--u)); filter: brightness(1.055); }
+  .action:hover .icon { rotate: -6deg; }
+}
+button.chip:active, .round:active { translate: 0 3px; box-shadow: inset 0 -2px #dfdfdf; }
+#logo {
+  position: absolute; top: 1.9%; left: 50%; translate: -50% 0; pointer-events: none;
+  width: min(94vw, 93dvh); animation: hover-title 4.4s ease-in-out infinite;
+}
+.lettering { width: 100%; display: block; }
+@keyframes hover-title { 0%, 100% { transform: translateY(0) rotate(-.45deg); } 50% { transform: translateY(1.8%) rotate(.45deg); } }
+.bottom {
+  position: absolute; left: 50%; translate: -50% 0;
+  bottom: max(2.8%, env(safe-area-inset-bottom)); display: flex; align-items: center; flex-direction: column;
+  gap: max(12px, calc(24 * var(--u))); white-space: nowrap;
+}
+.action {
+  --face: var(--yellow); --slab: #fa9216; --rim: #ffef80;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .38em;
+  background: var(--face); border: max(3px, calc(6 * var(--u))) solid var(--ink); border-radius: 1000px;
+  width: max(196px, calc(362 * var(--u))); height: max(56px, calc(97 * var(--u)));
+  font-size: max(23px, calc(40 * var(--u))); font-weight: 1000;
+  letter-spacing: .067em; text-indent: .05em; -webkit-text-stroke: .038em;
+  padding-bottom: .17em; transition: filter .1s, translate .1s, box-shadow .1s;
+  box-shadow: inset 0 calc(6 * var(--u)) 0 var(--rim), inset 0 calc(-11 * var(--u)) 0 var(--slab), 0 var(--press) 0 var(--ink), 0 calc(12 * var(--u)) 0 #16244735;
+}
+.action .icon { transition: rotate .12s; }
+#start::before, #start::after {
+  content: ''; position: absolute; width: 1em; height: 1.4em; top: .35em;
+  background: var(--cream); clip-path: polygon(100% 45%, 7% 11%, 21% 0, 100% 35%, 100% 49%, 95% 74%, 23% 100%, 10% 81%, 95% 64%, 100% 49%, 0 65%, 1% 39%);
+}
+#start::before { left: -1.52em; }
+#start::after { right: -1.52em; scale: -1 1; }
+.action:active, #game[data-hold="true"] #release {
+  translate: 0 var(--press); box-shadow: inset 0 calc(4 * var(--u)) 0 var(--rim), inset 0 calc(-5 * var(--u)) 0 var(--slab), 0 1px 0 var(--ink);
+}
+.hint {
+  color: var(--cream); font-weight: 700; font-size: max(14px, calc(20 * var(--u))); text-shadow: 0 2px 2px #1e283f;
+  line-height: 1.6; letter-spacing: .055em;
+}
+kbd {
+  font: inherit; font-size: .88em; line-height: 1.25; display: inline-block; vertical-align: .045em;
+  color: var(--cream); background: #27334c; padding: .1em .62em .12em; margin: 0 .36em;
+  border: .105em solid var(--cream); border-radius: .36em; box-shadow: 0 .1em var(--cream);
+}
+.on-touch { display: none; }
+@media (pointer:coarse), (hover:none) {
+  .on-touch { display: inline; }
+  .on-keys { display: none; }
+}
+@media (max-aspect-ratio: 13/10) {
+  #logo { width: 81dvh; top: 4.35%; }
+}
+@media (max-aspect-ratio: 13/12) {
+  .topbar { inset: max(2.3%, env(safe-area-inset-top)) 4% auto; --size: max(42px, min(10.9vw, 5.95dvh)); }
+  #logo { width: min(96vw, 65dvh); top: 8.85%; }
+  .bottom { bottom: max(3.65%, env(safe-area-inset-bottom)); gap: min(2.45dvh, 4.65vw); }
+  .action { height: max(56px, min(10dvh, 18vw)); width: min(70vw, 38dvh); font-size: min(4.3dvh, 7.8vw); }
+  .hint { font-size: min(2dvh, 3.84vw); }
+}
+@media (max-aspect-ratio: 3/4) {
+  #logo { top: 9%; width: min(96vw, 64dvh); }
+}
+@media (max-aspect-ratio: 11/20) {
+  #logo { top: 11.2%; }
+  .bottom { bottom: max(4.65%, env(safe-area-inset-bottom)); }
+}
+@media (max-height: 510px) and (orientation:landscape) {
+  .topbar { --size: max(34px, 8.8dvh); }
+  .bottom { bottom: 2%; gap: 2dvh; }
+  .hint { font-size: max(11px, 2.7dvh); }
+  .action { height: max(42px, 11dvh); font-size: max(18px, 4.7dvh); width: max(165px, 42dvh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+  <style>
+#dashboard { --hud: max(42px, 6.7dvh); pointer-events: none; }
+#release { pointer-events: auto; touch-action: none; }
+#game[data-mode="ride"] { cursor: pointer; }
+#game[data-mode="ride"] .topbar { cursor: default; }
+#lives { display: flex; gap: calc(-2 * var(--u)); color: #ff5065; font-size: calc(var(--size) * .73); }
+#lives span { filter: drop-shadow(0 2px 0 #fff); }
+#lives .lost { color: #a0adb8; transform: scale(.85); }
+#combo {
+  position: absolute; top: 11.9%; left: 3.25%; rotate: -6deg;
+  color: #fff56c; font-size: max(18px, calc(28 * var(--u))); -webkit-text-stroke: .22em var(--ink);
+  font-weight: 1000; paint-order: stroke fill; text-shadow: 0 .1em var(--ink); white-space: nowrap;
+}
+#gauge {
+  position: absolute; top: max(env(safe-area-inset-top), 3.2%); left: 50%; translate: -50%;
+  width: min(38%, 51dvh); display: flex; align-items: center; justify-content: space-between;
+  background: var(--ink); color: var(--cream); border-radius: 200px; height: var(--hud); padding: 0 .86em 0 .45em;
+  font-size: calc(var(--hud) * .36); line-height: 1; box-shadow: 0 .14em #2031514a;
+}
+.gas-label { display: inline-flex; align-items: center; gap: .15em; white-space: nowrap; }
+.gas-label [data-icon] { font-size: 1.85em; }
+.track {
+  background: #433e57; height: 1.28em; flex: 1; overflow: hidden; position: relative;
+  border-radius: 2em; margin: 0 .35em 0 .58em; outline: .09em solid #615871;
+}
+.track::after { content: ''; position: absolute; left: 81%; width: .13em; height: 100%; top: 0; background: #fff; opacity: .86; }
+#fill {
+  height: 100%; width: 100%; transform-origin: left center; background: var(--lime);
+  box-shadow: inset 0 -.21em 0 #21334829, inset 0 .17em 0 #fff8;
+  background-image: repeating-linear-gradient(-57deg, transparent 0 12px, #ffffff49 12px 19px);
+}
+#gauge[data-level="high"] #fill { background-color: var(--orange); }
+#gauge[data-level="danger"] #fill { background-color: var(--red); }
+#gauge[data-level="danger"] { box-shadow: 0 0 0 .19em var(--red); }
+#percent { min-width: 3.16em; text-align: right; font: 950 1.12em 'Arial Rounded MT Bold', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+#cue {
+  --face: var(--cream);
+  position: absolute; top: 13.6%; left: 50%; translate: -50%; white-space: nowrap;
+  display: flex; align-items: center; padding-left: .37em; background: var(--ink); border-radius: .64em;
+  border: .12em solid var(--ink); box-shadow: 0 .1em 0 var(--ink), 0 .2em 0 #24537438;
+  font-size: clamp(23px, 4.42dvh, 5vw); line-height: 1; gap: .44em;
+}
+#floor { font: 900 .64em 'Arial Rounded MT Bold', system-ui,sans-serif; color: #fff; margin-left: .22em; }
+#call {
+  display: inline-flex; justify-content: center; align-items: center; gap: .31em; border-radius: .52em;
+  height: 1.89em; min-width: 6.87em; background: var(--face); box-shadow: inset 0 -.13em #35255729;
+  padding: 0 .4em .09em; font-weight: 1000; -webkit-text-stroke: .043em;
+}
+#callIcon { font-size: 1.06em; }
+#timer { display: none; position: absolute; top: 100%; left: 2%; width: 96%; height: .55em; border: .1em solid var(--ink); border-radius: 200px; background: var(--ink); overflow: hidden; }
+#remaining { height: 100%; background: var(--lime); border-radius: inherit; transform-origin: left; }
+#game:is([data-cue="go"],[data-cue="brake"]) #timer { display: block; }
+#game[data-cue="brake"] #cue { --face: #ffdc59; }
+#game[data-cue="go"] #cue { --face: var(--lime); }
+#game[data-cue="go"] #release { --face: #b2f454; --slab: #6bc635; --rim: #e5ff83; }
+#game[data-cue="ready"] #cue { --face: #ffdd54; }
+#game[data-cue="stop"] #cue, #game[data-cue="hit"] #cue { --face: #ff9b93; }
+#game:not([data-cue="go"]) #release { --face: #fff8e9; --slab: #c1c6cf; --rim: white; }
+#game[data-cue="hit"] #release, #game[data-hold="true"]:not([data-cue="go"]) #release { --face: #ff8e94; --slab: #df6072; --rim: #ffc0bf; }
+#game[data-cue="go"] #release::before, #game[data-cue="go"] #release::after {
+  content: ''; position: absolute; width: 1.34em; height: 1.62em; top: .15em; background: #dafe61;
+  clip-path: polygon(3% 27%, 99% 40%, 69% 58%, 95% 78%, 11% 61%, 47% 51%);
+  animation: bolt .5s infinite alternate backwards;
+}
+#game[data-cue="go"] #release::before { left: -1.7em; }
+#game[data-cue="go"] #release::after { right: -1.7em; scale: -1 1; }
+@keyframes bolt { to { translate: 10% -8%; } }
+.speech {
+  position: absolute; translate: -50% 0; rotate: var(--tilt); box-sizing: content-box;
+  width: max-content; max-width: 44%; line-height: 1.35; text-align: center; background: white; color: var(--ink);
+  border: .17em solid var(--ink); border-radius: 1.4em; box-shadow: 0 .14em 0 var(--ink);
+  font-size: clamp(15px, 2.55dvh, 2.52vw); padding: .51em .82em; font-weight: 850; -webkit-text-stroke: .02em;
+  pointer-events: none; animation: pop .24s cubic-bezier(.19,1.68,.46,1) both;
+}
+.speech::before, .speech::after {
+  content: ''; position: absolute; left: calc(50% - .51em); top: calc(100% - .19em); width: 1.26em; height: 1.14em;
+  clip-path: polygon(0% 0%,100% 0,27% 100%); background: var(--ink);
+}
+.speech::after { background: inherit; scale: .72; top: calc(100% - .57em); }
+.speech.below::before { top: -.96em; scale: 1 -1; }
+.speech.below::after { top: -.61em; scale: .72 -.72; }
+.speech.shout { font-size: clamp(18px, 3.06dvh, 3.32vw); background: #fff480; font-weight: 1000; }
+.speech.angry { background: #fff1e0; }
+@keyframes pop { from { scale: .77; opacity: 0; } to { scale: 1; opacity: 1; } }
+#punchline {
+  position: absolute; left: 50%; bottom: 8.6%; font-size: min(10.4dvh, 13.6vw); font-weight: 1000;
+  white-space: nowrap; color: var(--yellow); transform: translateX(-50%) rotate(-5deg); transform-origin: left center;
+  -webkit-text-stroke: .23em var(--ink); paint-order: stroke fill; pointer-events: none;
+  text-shadow: 0 .1em var(--ink), 0 .19em #192a5366; animation: pop .33s cubic-bezier(.15,1.8,.48,1) both;
+}
+#game[data-mode="finale"] { cursor: pointer; }
+
+/* Paper menus and the souvenir booth */
+#dialog, #result {
+  --paper-width: min(94vw, 64dvh, 600px); --small: min(4.45vw, 2.46dvh, 24px);
+  font-size: var(--small); color: var(--ink); text-align: center;
+}
+#dialog {
+  padding: 0; background: transparent; border: 0; overflow: visible; max-height: 98dvh; max-width: 97vw;
+  margin: auto; outline: none;
+}
+#dialog[open] { animation: pop .21s cubic-bezier(.22,1.52,.45,1) both; }
+#dialog::backdrop, #result { background: #152541a6; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+#dialog button:focus-visible { outline-color: #068ba5; }
+.panel {
+  position: relative; width: var(--paper-width); padding: 1.34em; background: var(--cream);
+  border-radius: 1.52em; border: .24em solid; box-shadow: 0 .32em var(--ink), inset 0 -.37em #eadfc7;
+}
+.panel h2 { font-size: 1.62em; letter-spacing: .05em; line-height: 1.4; font-weight: 1000; -webkit-text-stroke: .026em; }
+.panel .round { --size: 2em; }
+.dismiss { position: absolute; top: .88em; right: .9em; }
+.panel .action { height: 2.64em; max-width: 96%; width: 12.3em; font-size: 1.16em; border-width: .16em; }
+.how { list-style: none; display: grid; gap: .88em; margin: 1.34em .42em 1.5em; padding: 0; }
+.how li { display: flex; align-items: center; gap: .88em; font-size: .92em; line-height: 1.52; text-align: left; font-weight: 620; }
+.how .icon { width: 1.86em; height: 1.86em; margin: 0 .03em; }
+.how b { -webkit-text-stroke: .018em; font-weight: 950; }
+.aside { color: #5a5264; font-size: .82em; margin: .67em 0 .47em; }
+.paper-buttons { padding: 1em 0 .32em; display: flex; align-items: center; flex-direction: column; gap: 1em; }
+.plain { display: inline-flex; align-items: center; justify-content: center; gap: .4em; font-size: .94em; padding: .36em .48em; }
+.plain .icon { font-size: 1.16em; }
+.plain:hover { text-decoration: underline; text-underline-offset: .25em; }
+.album { display: grid; grid-template-columns: 1fr 1fr; gap: .72em; margin: 1.28em -.35em .47em; }
+.ending {
+  display: flex; flex-direction: column; justify-content: center; gap: .4em; align-items: center; padding: .73em .35em;
+  border: .15em solid var(--ink); border-radius: .85em; background-color: var(--tint); color: var(--ink); box-shadow: 0 .15em var(--ink);
+}
+.ending b { font-size: 1.14em; line-height: 1; display: flex; align-items: center; gap: .34em; font-weight: 1000; }
+.ending small { font-size: .75em; line-height: 1.31; font-weight: 700; }
+.ending[disabled] { cursor: default; box-shadow: none; border-style: dashed; border-color: #b9b1ae; background: #ece8df; color: #645c69; }
+.ending[disabled] b { font-size: 1em; }
+.ending:enabled:hover { translate: 0 -.12em; }
+#result { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: max(10px, 2.5dvh); }
+#result .action { margin: .11em 0; }
+.souvenir { width: var(--paper-width); position: relative; animation: pop .27s cubic-bezier(.16,1.53,.44,1) both; }
+.postcard {
+  display: block; width: 100%; aspect-ratio: 680/565; border-radius: 5% / 6%;
+  box-shadow: 0 .26em var(--ink); user-select: none; -webkit-user-drag: none;
+}
+.new-best {
+  position: absolute; right: 5%; top: 64%; padding: .32em .5em; font-size: .92em; line-height: 1.06;
+  font-weight: 980; color: #c82938; border: .14em solid currentColor; rotate: -12deg; border-radius: .3em;
+  box-shadow: inset 0 0 0 .13em var(--cream), inset 0 0 0 .2em currentColor;
+}
+.result-nav { display: flex; align-items: center; justify-content: space-between; gap: .62em; color: var(--cream); }
+.result-nav button { white-space: nowrap; }
+#dialog .souvenir { margin-bottom: 1.16em; }
+#dialog .result-nav { justify-content: center; gap: 1.72em; }
+#dialog .result-nav button:focus-visible { outline-color: white; }
+@media (max-aspect-ratio: 13/12) {
+  #dashboard { --hud: max(31px, 4.6dvh); }
+  #gauge { top: max(10.3%, calc(env(safe-area-inset-top) + 6.95dvh)); width: min(82%, 50dvh); }
+  #cue { top: max(17.4%, calc(env(safe-area-inset-top) + 13.8dvh)); font-size: min(3.66dvh, 6vw); }
+  #combo { left: 4%; top: 11%; }
+  #lives { margin-right: .18em; }
+  .speech { font-size: max(14px, 2.06dvh); }
+  .speech.shout { font-size: max(16px, 2.49dvh); }
+}
+@media (max-aspect-ratio: 3/4) {
+  #gauge { width: 88%; }
+  #combo { top: auto; left: 4%; bottom: 22%; }
+  .speech { font-size: min(4vw, 2.07dvh); }
+  .speech.shout { font-size: min(4.28vw, 2.39dvh); }
+  #scoreBox { padding-right: calc(var(--size) * .28); gap: .24em; }
+  #lives { margin: 0; font-size: min(7.46vw, 3.91dvh); }
+  #dialog, #result { --paper-width: min(90vw, 71dvh); }
+  #game[data-cue="go"] #release::before { left: -1.38em; }
+  #game[data-cue="go"] #release::after { right: -1.38em; }
+}
+@media (max-height: 545px) and (orientation:landscape) {
+  #dialog, #result { --paper-width: min(54vw, 80dvh); --small: min(2.97vw, 3.53dvh); }
+  #result { gap: 2dvh; }
+  #result .action { margin: .09em 0; }
+  #dashboard { --hud: 8.42dvh; }
+  #cue { top: 14.1%; font-size: 4.8dvh; }
+  #combo { top: 14%; font-size: 4.5dvh; }
+  .speech { font-size: min(1.88vw, 3.65dvh); }
+  .speech.shout { font-size: min(2.3vw, 4.22dvh); }
+  .panel { padding-top: 1.04em; }
+  .panel .action { min-height: 0; }
+  .how { margin: .72em 0 1em; gap: .64em; }
+  .album { margin: .75em -.6em .15em; gap: .5em; }
+  .ending { padding: .56em .25em; }
+}
+</style>
+<style>
+  #hall { color: var(--ink); margin-right: calc(var(--size) * .22); }
+  #hall:focus-visible { outline: 3px dashed white; outline-offset: 4px; }
+  #records { margin-right: auto; }
+  @media (max-width: 430px) { #records > span:not([data-icon]) { display:none } }
+</style>
+<meta name="description" content="和鹅总、猫姨共乘一部电梯。趁噪音响起按住放屁，别在 12 楼前露馅！">
+</head>
+<body>
+<main id="game" data-mode="home" aria-label="电梯放屁王">
+  <div id="stage">
+    <svg id="lift" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div id="speech" class="speech" hidden></div>
+  </div>
+  <header class="topbar">
+    <a id="hall" class="round home-ui" aria-label="返回搞怪游戏厅" title="返回游戏厅" href="../" onkeydown="event.stopPropagation()">
+      <svg class="icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 6 4 15l10 10M5 15h15q8 0 8 9"/></svg>
+    </a>
+    <button class="chip home-ui" id="records" aria-label="最高分与结局图鉴"><span data-icon="trophy"></span><span>最高分</span><b id="best">0</b></button>
+    <div id="scoreBox" class="chip ride-ui"><span data-icon="trophy"></span><span class="sr">本局得分</span><b id="score">0</b></div>
+    <div class="tools">
+      <div id="lives" class="ride-ui" role="img" aria-label="还有三颗心"><span data-icon="heart"></span><span data-icon="heart"></span><span data-icon="heart"></span></div>
+      <button id="audio" class="round" aria-label="关闭声音" data-icon="sound"></button>
+      <button id="help" class="round home-ui" aria-label="玩法说明" data-icon="help"></button>
+      <button id="pause" class="round ride-ui" aria-label="暂停" data-icon="pause"></button>
+    </div>
+  </header>
+
+  <section class="home-ui" id="cover" aria-label="开始游戏">
+    <h1 id="logo"><span class="sr">电梯放屁王</span></h1>
+    <div class="bottom">
+      <button class="action" id="start"><span data-icon="play"></span>开始游戏</button>
+      <p class="hint">趁有噪音时，按住<span class="on-keys"><kbd>空格</kbd></span><span class="on-touch">屏幕</span>偷偷放屁！</p>
+    </div>
+  </section>
+  <section class="ride-ui" id="dashboard" aria-label="游戏中">
+    <div id="gauge" role="meter" aria-label="屁压，满了就会爆发" aria-valuemin="0" aria-valuemax="100" aria-valuenow="38">
+      <span class="gas-label"><span data-icon="fart"></span>屁压</span>
+      <div class="track"><div id="fill"></div></div><b id="percent">38%</b>
+    </div>
+    <div id="cue" role="status" aria-live="polite">
+      <span id="floor">1 / 12F</span>
+      <div id="call"><span id="callIcon" data-icon="mute"></span><strong id="callText">嘘！憋住</strong></div>
+      <div id="timer"><div id="remaining"></div></div>
+    </div>
+    <div id="combo" hidden></div>
+    <div class="bottom">
+      <button id="release" class="action" aria-label="有声音时按住放屁，安静时松开"><span id="releaseIcon" data-icon="fart"></span><span id="releaseText">按住放屁</span></button>
+      <p class="hint" id="tip"></p>
+    </div>
+  </section>
+  <div id="punchline" hidden aria-live="assertive"></div>
+  <section id="result" class="result-ui" aria-label="本局结局"></section>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <noscript>请启用 JavaScript 再进电梯。</noscript>
+</main>
+<script>
+const Ink = (() => {
+  'use strict';
+  const line = '#252237';
+  const icons = {
+    sound: '<path d="M4 13h5l8-7v20l-8-7H4z" fill="currentColor"/><path d="M22 11q4 5 0 10m4-14q8 9 0 18"/>',
+    mute: '<path d="M4 13h5l8-7v20l-8-7H4z" fill="currentColor"/><path d="m22 12 7 8m0-8-7 8"/>',
+    help: '<path d="M10 10c0-8 14-8 13 0-.5 5-7 5-7 9" stroke-width="5"/><circle cx="16" cy="26" r="2.8" fill="currentColor" stroke="none"/>',
+    play: '<path d="M7 4.5Q7 1 10.8 3L29 14Q31.6 16 29 18L10.8 29Q7 31 7 27z" fill="currentColor" stroke="none"/>',
+    close: '<path d="M7 7l18 18M25 7 7 25" stroke-width="5"/>',
+    pause: '<path d="M10.5 6v20m11-20v20" stroke-width="6.5"/>',
+    home: '<path d="M3 16 16 4l13 12m-3-2v14h-7v-9h-6v9H6V14"/>',
+    trophy: `<g stroke-width="2.3" stroke="${line}"><path d="M7 7H1q0 11 10 11m14-11h6q0 11-10 11" fill="#ffbc2c"/><path fill="#ffca27" d="M6 4h20c0 10-2 15-8 17v4l5 1v3H9v-3l5-1v-4C8 19 6 14 6 4Z"/><path d="M10 8c0 3 .3 5 2 7" stroke="#fff8bd"/><path d="m17 8 1.5 3 3 .5-2.2 2 .5 3-2.8-1.4-2.8 1.4.6-3-2.3-2 3.1-.5Z" fill="#fff4a9" stroke="none"/></g>`,
+    heart: `<g stroke-width="2.7" stroke="${line}"><path fill="currentColor" d="M16 28S2 21 2 12C2 4 11 1 16 8 21 1 30 4 30 12c0 9-14 16-14 16Z"/><path fill="#62234b" opacity=".28" stroke="none" d="M4 14q11 12 24-2-2 8-12 14Q8 21 4 14"/><path stroke="white" stroke-width="2.5" d="M7 12q0-3 3-3"/></g>`,
+    again: '<path d="M6 12h9M6 12V3m1 9a11 11 0 1 1-1 9" stroke-width="4"/>',
+    album: '<path d="M3 6h10l3 2 3-2h10v20H19l-3 2-3-2H3zM16 8v19M8 12h3m-3 6h3m10-6h3m-3 6h3" stroke-width="2.7"/>',
+    download: '<path d="M16 3v17m-7-7 7 7 7-7M4 21v7h24v-7"/>',
+    lock: '<rect x="6" y="13" width="20" height="15" rx="4"/><path d="M10 13V9a6 6 0 0 1 12 0v4m-6 6v3"/>',
+    fart: '<path d="M2 23C6 21 8 14 12 14 10 5 23 1 26 10 33 12 31 24 22 23c-2 6-11 5-12 0L2 25Z" fill="#b9ee52" stroke-width="2.4"/><path d="M19 18c-5-5 5-9 6-4" stroke-width="2.2"/>',
+    warning: '<path fill="#ffd83b" d="m16 3 14 25H2Z"/><path d="M16 12v5m0 6v-.2" stroke-width="4"/>',
+    arrow: '<path d="m5 17 11-12 11 12m-11-11v21" stroke-width="5"/>',
+    burst: '<path d="m2 17 6-2-5-9 10 4 5-9 3 10 9-4-4 9 5 5-9 1 2 8-9-6-9 6 3-10Z" fill="#ffdb3e" stroke-width="2.3"/>'
+  };
+  function icon(name) {
+    return `<svg class="icon" viewBox="0 0 32 32" aria-hidden="true" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none">${icons[name]}</svg>`;
+  }
+
+  function star(x, y, r, color = '#fff6a6') {
+    return `<path transform="translate(${x} ${y}) scale(${r / 16})" fill="${color}" stroke="${line}" stroke-width="2.8" d="M0-18C3-5 4-4 15 0 4 3 3 5 0 18-3 5-4 3-15 0-4-4-3-5 0-18Z"/>`;
+  }
+
+  const puff = `<path fill="#94d742" d="M0 4C18 6 29-21 45-18c-1-28 39-40 56-20 14-12 40-5 41 17 30 2 32 45 3 51-8 24-42 25-52 9-15 17-45 10-47-10C26 36 18 13 0 14Z"/>
+    <path fill="#cbf863" stroke="none" d="M9 8q21-2 35-21l7 3C48-40 82-48 99-30c13-13 35-9 38 15 23-1 31 24 13 32-1-7-6-11-15-11 8 24-21 36-39 17-16 12-35 6-36-8-25 9-25-7-51-7Z"/>
+    <path fill="none" stroke-width="4.5" d="M97-8C74-22 64 12 86 14c10 1 11-12 2-13m53-22q-10 0-14 8M45-18q8 1 10 9M93 39q-4-6-2-13M46 29l-1-7"/>
+    <path stroke="white" opacity=".8" stroke-width="5" fill="none" d="M60-24q6-9 15-9m34 8 5-2"/>`;
+
+  // Hand-lettered silhouettes let the type share one continuous ink outline.
+  const han = [
+    'M5 17H48V0h24v17h43v83H72v6q0 6 6 6h17q6 0 6-11l21 5q0 26-20 26H69q-21 0-21-20v-12H28v8H5ZM28 37v12h20V37ZM72 37v12h20V37ZM28 67v13h20V67ZM72 67v13h20V67Z',
+    'M17 0H36V24H48V44H36V50L52 72 42 90 36 78V132H17V87L8 109-2 83Q10 66 16 44H1V24H17ZM53 17H64L57 3 76-2 84 17H93L102-2 123 2 114 17H125V62H98V72H128L126 109Q125 124 104 124L99 106Q110 107 110 102L111 90H98V133H78V109Q70 121 50 131L40 114Q58 104 69 90H50L54 45H78V34H53ZM98 34V45H107V34ZM69 62L68 72H78V62Z',
+    'M18 3 41-1l5 20h17v14Q72 15 73 0l23 4-5 19h37v21h-6q-2 35-16 54 12 10 25 14l-12 22q-14-6-28-20-14 13-29 19l-9-17q-4 15-29 13l-4-20q-4 13-10 21l-13-23Q11 90 11 39H1V19h22ZM32 39v10h23l-5-1 7-9ZM31 69q-2 20-10 38 12 4 13-4l2-34ZM58 60q0 33-4 52 13-4 23-14-11-16-14-35l-3 5ZM83 44q2 22 9 34 7-13 8-34Z',
+    'M10 1h109v53H34q-1 53-17 79l-21-16Q11 96 10 43ZM34 22v12h61V22ZM39 57h20v17h16v20H59v12l16-6 2 20-41 13-6-18 9-5ZM78 57h21v16q11-6 17-14l14 18q-12 11-31 19v10q0 5 4 5h3q5 0 5-15l19 6q-1 30-17 30H95q-17 0-17-18Z',
+    'M7 7h110v23H75v24h37v23H75v27h49v24H1v-24h48V77H13V54h36V30H7Z'
+  ];
+  function logo() {
+    const offsets = [[0, 13, -7], [128, -3, -4], [266, 0, 2], [404, -4, -3], [542, 4, 7]];
+    const letters = han.map((d, i) => `<path id="glyph${i}" transform="translate(${offsets[i][0]} ${offsets[i][1]}) rotate(${offsets[i][2]} 62 65)" fill-rule="evenodd" d="${d}"/>`);
+    const print = (color, stroke, sw, dy) => `<g transform="translate(0 ${dy})" fill="${color}" stroke="${stroke}" stroke-width="${sw}">${letters.map((_, i) => `<use href="#glyph${i}"/>`).join('')}</g>`;
+    return `<svg viewBox="-92 -73 880 278" class="lettering" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round" overflow="visible">
+      <defs>${letters.join('')}
+        <linearGradient id="title-y" x2="0" y2="1"><stop stop-color="#fff977"/><stop offset=".17" stop-color="#ffe942"/><stop offset=".65" stop-color="#ffcc23"/><stop offset=".66" stop-color="#ffba1b"/><stop offset="1" stop-color="#ffb116"/></linearGradient>
+        <linearGradient id="title-w" x2="0" y2="1"><stop stop-color="#fffef5"/><stop offset=".63" stop-color="#fffef5"/><stop offset=".64" stop-color="#e3f4fc"/><stop offset="1" stop-color="#b9e4f9"/></linearGradient>
+      </defs>
+      <g transform="rotate(-2 348 80) skewX(-6)">
+        <g stroke="${line}" stroke-width="7" transform="translate(604 97) rotate(-10)">${puff}<circle cx="170" cy="40" r="9" fill="#c9f965" stroke-width="5"/><circle cx="190" cy="24" r="5" fill="#a7e650" stroke-width="4"/></g>
+        <g stroke="${line}" stroke-width="5.5" fill="#ffdc31"><path d="M-4 70-61 50l13-27Z"/><path d="M-12 91-75 101l1-21Z"/><path d="M-2 112-41 143l-10-15Z"/></g>
+        ${print('#31617166', '#31617166', 22, 23)}${print(line, line, 20, 14)}${print(line, line, 20, 5)}${print(line, line, 19, 0)}
+        ${letters.map((_, i) => `<use href="#glyph${i}" fill="${i < 2 ? '#74bed9' : '#f58018'}" transform="translate(0 6)"/>`).join('')}
+        ${letters.map((_, i) => `<use href="#glyph${i}" fill="url(#title-${i < 2 ? 'w' : 'y'})"/>`).join('')}
+        <g stroke="white" fill="none" stroke-width="4" opacity=".9"><path d="m272 26 17 1m135-19 31-2m100 0 41 5m8 1 3 .5"/></g>
+        <g transform="translate(610 -13) rotate(14)" stroke="${line}" stroke-width="6">
+          <path d="M-40-36-15-25-1-51 16-27 43-43 35-3-30 0Z" fill="#ffbd16"/>
+          <path d="M-32-28-14-21 0-45 15-21 36-34 29-14-27-12Z" fill="#fff261" stroke="none"/>
+          <circle cx="-41" cy="-39" r="6" fill="#ffec4a"/><circle cy="-53" r="7" fill="#ffee53"/><circle cx="44" cy="-46" r="6" fill="#ffee53"/>
+          <path d="M0-28 7-19 0-12-6-19Z" fill="#ff7757" stroke-width="3"/>
+          <path d="m-31-7 67-4 2 13-70 4Z" fill="#ffed59"/>
+        </g>
+        ${star(-14, -5, 17, '#fff264')}${star(236, -29, 13, '#fff')}${star(714, 12, 22, '#fff456')}${star(492, 162, 14, '#fff')}
+      </g></svg>`;
+  }
+  return { line, icon, star, puff, logo };
+})();
+</script>
+<script>
+const Pig = (() => {
+  'use strict';
+  const I = Ink.line;
+  const defs = `
+    <linearGradient id="pink" x2=".2" y2="1"><stop stop-color="#ffc6b5"/><stop offset=".65" stop-color="#ffa2a2"/><stop offset="1" stop-color="#ff8e9c"/></linearGradient>
+    <linearGradient id="snout" x2="0" y2="1"><stop stop-color="#ffb0a3"/><stop offset="1" stop-color="#ff6886"/></linearGradient>
+    <linearGradient id="panic" x2="0" y2="1"><stop stop-color="#543c79"/><stop offset="1" stop-color="#7d62ad" stop-opacity="0"/></linearGradient>
+    <path id="pigShape" d="M-168 152C-169 66-91 23-6 23 92 21 165 69 169 155 218 251 132 303 3 303-128 303-219 253-168 152Z"/>
+    <clipPath id="pigClip"><use href="#pigShape"/></clipPath>
+    <g id="drop" stroke="${I}" stroke-width="4" stroke-linejoin="round"><path fill="#65daff" d="M0 0C8 13 14 25 12 32 10 46-13 43-12 29-12 22-7 13 0 0Z"/><path stroke="white" fill="none" stroke-linecap="round" d="M-3 20q-5 9-3 12"/></g>
+    <g id="ear" stroke-width="7">
+      <path d="M-135 123C-183 92-191 18-168 9-147-3-107 11-76 55Z" fill="url(#pink)"/>
+      <path d="M-150 94C-174 60-174 21-156 26q29 4 49 32Z" fill="#f77086" stroke="#9d3f60" stroke-width="4.5"/>
+      <path d="M-164 40q8-17 38 8l-10 18q-15-19-28-8Z" fill="#db5478" stroke="none"/>
+      <path d="M-168 22q9-10 22-6" stroke="#fff1ca" stroke-width="6" fill="none"/>
+    </g>
+    <g id="trotter">
+      <path d="M-106 346C-111 385-81 404-43 413L-24 381C-47 366-52 347-52 339Z" fill="url(#pink)" stroke-width="6"/>
+      <path d="M-99 364Q-88 386-43 398l-3 10q-47-14-53-44" fill="#e46e85" stroke="none"/>
+      <path d="M-56 410Q-57 386-37 370L-12 378q15 10 0 18 11 11-1 20-16 6-43-6Z" stroke-width="7" fill="#694151"/>
+      <path d="M-12 396l-16-4" fill="none" stroke-width="5"/>
+      <path d="m-35 380 11 3" fill="none" stroke="#a56c70" stroke-width="6"/>
+    </g>`;
+
+  const body = `
+    <g id="pigTail" fill="none" stroke-width="19">
+      <path id="spiral" d="M116 399q42 17 51-15c4-24-29-19-20 0 12 21 48 1 36-21"/>
+      <use href="#spiral" stroke="#ff9ba0" stroke-width="9"/>
+    </g>
+    <g fill="#364465"><path d="M-80 406-76 450-47 463-11 446-6 432l17 7 20 24 47-9 6-54Z"/>
+      <path d="M-79 443q34-1 58 12 14 29-19 26l-35-2q-16-5-4-36Zm105 12 54-12q15 30-1 36l-39 2q-25-1-14-26Z" fill="#553749"/>
+      <path d="m-71 459 11 3m96 3 10-3" fill="none" stroke="#875763" stroke-width="6"/>
+      <path d="M-120 376Q-128 435-63 443L0 439Q121 456 120 375Z"/>
+      <path d="M-107 407q30 25 101 20 74 3 111-21M0 425v14" fill="none" stroke-width="5"/>
+    </g>
+    <g id="pigShirt">
+      <path d="M-114 277Q-144 295-143 342l29 13q-10 21-5 39c54 27 188 27 239-3q3-18-7-39l29-13q0-41-37-69Z" fill="#fffdf1"/>
+      <path fill="#a8c8dc" stroke="none" d="M-137 331Q-109 324-100 303l-18-20 225-4q22 11 25 36l-15 2-8-9-15 16Q49 346-87 320L-100 349ZM-113 357l32 15q42 48 190 7l5 10q-73 39-228 2Z"/>
+      <path stroke-width="5" fill="none" d="M-132 323q35 0 50-21m215 21q-26 2-48-24M-113 354l23-7m203 5-29-10M6 332l1 74"/>
+      <path stroke-width="6" d="M-82 284l33 57 43-29 42 26 45-54" fill="white"/>
+      <path fill="#f43c4f" stroke-width="6" d="M-31 310l18 26-16 49 27 20 24-22-15-48 22-26Z"/>
+      <path fill="none" stroke-width="8" stroke="#ff9271" d="m-9 362 13-10m-20 33 26-19"/>
+      <path d="M-13 336 7 335" stroke-width="5"/>
+      <g transform="translate(44 304) rotate(-7)" stroke-width="4">
+        <rect width="54" height="41" rx="6" fill="#fff"/><path d="M3 4h48v7H3Z" fill="#6ddbe6" stroke="none"/>
+        <circle r="8" cx="15" cy="26" fill="#ff93a4" stroke-width="3"/>
+        <path d="M30 22h14m-14 7h8" fill="none" stroke-width="3"/>
+      </g>
+    </g>
+    <g id="pigHands"><use href="#trotter"/><use href="#trotter" transform="translate(-1 -1) scale(-1 1)"/></g>`;
+
+  function eye(side) {
+    return `<g transform="translate(${side * 65} 142) rotate(${side * 5})">
+      <ellipse rx="47" ry="48" fill="#fffef6"/>
+      <path d="M-39-14Q-31-43 2-43 36-42 42-7 0-43-39-14Z" fill="#d7dbeb" stroke="none"/>
+      <g class="pigPupil"><ellipse cx="${-side * 8}" cy="0" rx="11.5" ry="15" fill="${I}" stroke="none"/><circle cx="${-side * 8 - 4}" cy="-6" r="3" stroke="none" fill="white"/></g>
+    </g>`;
+  }
+  const face = `
+    <g id="pigHead">
+      <g id="pigEars"><use href="#ear"/><use href="#ear" transform="scale(-1 1)"/></g>
+      <use href="#pigShape" fill="url(#pink)"/>
+      <g clip-path="url(#pigClip)" stroke="none">
+        <path d="M-189 188C-166 297 104 306 157 209Q174 187 165 124L211 188 151 325H-159Z" fill="#ee758c"/>
+        <path d="M-176 178C-182-24 120-37 164 129 116 17-116-2-176 178Z" fill="#ffddbc"/>
+        <ellipse cx="-130" cy="205" rx="38" ry="24" transform="rotate(-12 -130 205)" fill="#ff7386"/>
+        <ellipse cx="130" cy="205" rx="38" ry="24" transform="rotate(12 130 205)" fill="#ff7386"/>
+        <g fill="none" stroke="#d84966" stroke-width="4.5">
+          <path id="blush" d="M-147 204l-5 10m22-17-6 13m23-14-6 11"/>
+          <use href="#blush" transform="translate(263 -2)"/>
+        </g>
+        <g class="tension"><path d="M-150 20H128L117 171H-139Z" fill="url(#panic)" opacity=".41"/>
+          <path stroke="#4c3963" opacity=".7" stroke-width="5" d="m-107 67 6 24m5-37 8 28m6-32 7 21m-6-3 3 10"/>
+        </g>
+        <path d="M-162 144q4-27 28-51" fill="none" stroke="#ffedda" stroke-width="11"/>
+        <ellipse cx="-164" cy="163" rx="6" ry="8" fill="#fff1d7"/>
+      </g>
+      <use href="#pigShape" fill="none"/>
+      <path d="M16 30C14 7-12 2-13 14-15 27 14 18 4-2M16 30Q19 8 33 9" fill="none" stroke-width="6"/>
+      <g class="expression tense">
+        <g id="pigEyes">${eye(-1)}${eye(1)}</g>
+        <path d="M-97 88q35-2 54-21m85 0q20 22 53 21" stroke-width="10" fill="none"/>
+        <path d="M-116 173q6 10 16 14m204-1q8-5 12-14" stroke-width="4" fill="none"/>
+        <path d="M-43 250Q-36 240-10 244C22 241 47 241 46 259Q46 268 33 266C15 264-8 264-29 268Q-53 273-43 250Z" fill="#fffced" stroke-width="6"/>
+        <path d="M-42 257q25-6 85-2m-67 2v8m15-10v9m18-10v10m18-10v10" stroke-width="3"/>
+        <path d="m-54 249-3 10m111-11 4 9" stroke-width="4"/>
+      </g>
+      <g class="expression ecstasy">
+        <path fill="none" stroke-width="10" d="M-111 124l63 26-55 12m211-39-63 27 54 12M-96 101q22 0 39 14m151-14q-22 0-39 14"/>
+        <path d="M-38 238Q-37 289 0 288 33 288 39 236Z" fill="#6c2749" stroke-width="6"/>
+        <path d="M-22 274Q-5 259 19 275 1 297-22 274Z" fill="#ff8492" stroke="none"/>
+        <path d="M-110 147q-23 1-26 15 22-7 26-15m214 0q21 3 26 13Z" fill="#aefaff" stroke-width="4"/>
+      </g>
+      <g class="expression busted">
+        <ellipse cx="-66" cy="131" rx="53" ry="58" fill="white"/><ellipse cx="66" cy="131" rx="53" ry="58" fill="white"/>
+        <path d="M-85 54q36-4 44 5M91 50q-26-8-46 7" stroke-width="8" fill="none"/>
+        <circle cx="-57" cy="133" r="6" fill="${I}"/><circle cx="53" cy="133" r="6" fill="${I}"/>
+        <ellipse cy="260" rx="33" ry="34" fill="#582241"/>
+        <path d="M-21 275q26-18 41 3-14 24-41-3" fill="#ff7b89" stroke="none"/>
+      </g>
+      <g class="expression smug">
+        <path d="M-115 148q18-48 61-13m96 1q37-41 66 9M-116 99q16-20 40-14m131 6q20-13 45-1" stroke-width="9" fill="none"/>
+        <path d="M-49 240Q14 274 85 221Q43 308-49 240Z" stroke-width="6" fill="#fff"/>
+        ${Ink.star(96, 226, 16, '#fff')}
+      </g>
+      <g id="nose">
+        <ellipse cy="210" rx="70" ry="44" fill="#c24f75" opacity=".43" stroke="none"/>
+        <path d="M-69 198C-67 138 66 135 70 199 72 262-72 260-69 198Z" fill="url(#snout)"/>
+        <path d="M-64 199q4 47 90 38 33-6 39-34-18 29-65 27-48 0-64-31" fill="#ec5376" stroke="none"/>
+        <path d="M-50 181q17-15 45-15" stroke="#ffdfd1" stroke-width="7" fill="none"/>
+        <ellipse cx="-26" cy="202" rx="11" ry="18" fill="#5a2b46" stroke-width="4"/><ellipse cx="26" cy="202" rx="11" ry="18" fill="#5a2b46" stroke-width="4"/>
+      </g>
+      <g class="tension">
+        <use href="#drop" class="sweat" x="-131" y="113"/>
+        <use href="#drop" x="126" y="86" transform="rotate(-2 126 86)"/>
+        <use href="#drop" transform="translate(143 128) scale(.65)"/>
+        <g id="spray"><use href="#drop" transform="translate(188 104) rotate(-132) scale(.94)"/><use href="#drop" transform="translate(194 124) rotate(-99) scale(.61)"/></g>
+      </g>
+    </g>`;
+
+  const figure = `<g id="pig" class="actor" data-face="tense" stroke="${I}" stroke-width="7.5" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <g id="pigPose">${body}${face}</g>
+  </g>`;
+  return { defs, figure };
+})();
+</script>
+<script>
+const Neighbors = (() => {
+  'use strict';
+  const I = Ink.line;
+  const defs = `
+    <linearGradient id="suit" x2=".15" y2="1"><stop stop-color="#4a6889"/><stop offset="1" stop-color="#314368"/></linearGradient>
+    <linearGradient id="beak" x2="0" y2="1"><stop stop-color="#ffdc55"/><stop offset="1" stop-color="#ff922d"/></linearGradient>
+    <linearGradient id="ginger" x2=".12" y2="1"><stop stop-color="#ffcc59"/><stop offset="1" stop-color="#f58b32"/></linearGradient>
+    <linearGradient id="lilac" x2="0" y2="1"><stop stop-color="#d29ef1"/><stop offset="1" stop-color="#a16ecf"/></linearGradient>
+    <linearGradient id="tote" x2="0" y2="1"><stop stop-color="#4ce5bf"/><stop offset="1" stop-color="#31b5ab"/></linearGradient>
+    <path id="kittyShape" d="M-139 123Q-157 75-136 11C-132-3-125-2-112 4Q-76 19-47 45-5 32 48 43 91 8 126 6q9-1 13 14 15 55 0 106 12 20 19 43l-14 1 15 23-21 2 9 17Q108 256 4 261-93 262-141 219l10-10-23-3 15-18-19-5q2-31 19-60Z"/>
+    <clipPath id="kittyClip"><use href="#kittyShape"/></clipPath>
+    <g id="pearl" stroke-width="3.8"><circle r="10" fill="#ffe7cc"/><circle cx="-2.5" cy="-2" r="6.5" stroke="none" fill="#fffef8"/></g>
+    <g id="leek" stroke-width="4" stroke-linejoin="round"><path fill="#f4ffd8" d="M-9 0v-54q-5-22-3-50l24-2-3 55V0Z"/><path fill="#6fc159" d="M-9-40q-5-47-14-75l16-5 5 30-1-51 15-3 2 50 7-36 13 4-24 78"/><path d="M-4-74q0 37 3 52" fill="none" stroke="#d5f8ac" stroke-width="5"/></g>`;
+
+  const gooseBody = `
+    <path fill="#f1902f" d="M-61 456l44 3-16 43q-7 25-81 12 8-12 14-14l-8-2q4-7 36-10ZM16 456h43l8 31q21-3 35 6l-11 6q16 2 22 14-29 9-84-1Z"/>
+    <path d="M-76 493q-10 0-13 7m165-7q11 1 12 8" stroke-width="5"/>
+    <path d="M-88 395-85 480Q-45 493-8 483l1-49 18 48q40 8 80-4l-2-73Z" fill="#2f3c5d"/>
+    <path fill="url(#suit)" d="M-88 287Q-146 298-143 386l40 1-6 61 42 6q52 8 89-20 21 27 79 13l-5-41q21 1 30-8 3-83-33-102L35 271Z"/>
+    <path d="M-37 271 31 397 71 296 38 263Z" fill="#e3faff"/>
+    <path d="m-1 291 20 26-8 48 23 26 15-31-20-44 12-24Z" fill="#e96149" stroke-width="5"/>
+    <path d="m22 344 7-6m-11 26 17-13" stroke="#ffb06c" stroke-width="6"/>
+    <path d="m-48 273 45 59 19-22L40 332l16-52Z" stroke-width="5" fill="#fff"/>
+    <path d="M23 434 28 397-47 264l-36 32 22 9-18 18 106 82 58-79-18-11 19-8-31-29L28 397Z" fill="#607fa2" stroke-width="6"/>
+    <path d="m-96 343 2 63m184-70 6 69-20 3m-74-7-4 13" fill="none" stroke-width="5"/>
+    <circle cx="10" cy="415" r="6" fill="#e9b649" stroke-width="4"/>
+    <path d="M-85 367h40l-1 11h-39z" fill="#ffdd70" stroke-width="4"/>
+    <path d="M96 398q-31 10-24 37 13 3 18-3 7 9 19-1 15-11 8-34Z" fill="#fffbe9" stroke-width="5"/>
+    <g id="case" transform="rotate(-5 -124 395)">
+      <path d="M-157 430v-30q0-15 13-15h41q14 0 14 13v33" stroke-width="14" fill="none"/>
+      <path d="M-139 377q-14 27 5 31 8 2 12-6 11 11 18-1 16 6 13-14l-14-13Z" fill="#fffbe9" stroke-width="5"/>
+      <path d="M-147 365h45v14h-45Z" fill="#d8e6f0" stroke-width="5"/>
+      <rect x="-204" y="414" width="170" height="109" rx="12" fill="#7d483d"/>
+      <path d="M-200 448v-23q1-7 11-7h143q8 0 8 9v24Z" fill="#bd7852" stroke="none"/>
+      <path d="M-200 450h163m-151 4v64m136-62v62" stroke-width="5"/>
+      <g fill="#ffcd62" stroke-width="4"><rect x="-177" y="440" width="19" height="24" rx="4"/><rect x="-84" y="440" width="19" height="24" rx="4"/></g>
+      <path d="M-190 426h51m12 0h9" stroke="#ffce83" stroke-width="4"/>
+    </g>`;
+
+  const gooseHead = `
+    <g id="gooseHead">
+      <path d="M-39 290Q-27 232-57 171C-108 140-94 59-55 39q-20-13-19-24 21-1 40 9Q-43 5-31 1q9 1 24 22 73-4 96 65Q123 187 37 215l4 62-21 27Z" fill="#fffdf0"/>
+      <path d="M-51 170q-32-21-33-64 23 77 112 63l5 46Q-22 231-24 292l-10-7q12-71-17-115Z" fill="#bdd8e4" stroke="none"/>
+      <path d="M-37 178q32 14 66 2" fill="none" stroke="#889eb7" stroke-width="4.5"/>
+      <g class="goose-normal">
+        <path d="M-32 105Q-16 59 30 98M45 87Q71 57 90 86" fill="#f9f6e9"/>
+        <path d="M-26 102h59q1 38-26 39-27-1-33-39Zm73-7 46-4q4 33-16 38-22 2-30-34Z" fill="white" stroke-width="5.5"/>
+        <g id="goosePupils" stroke="none" fill="${I}"><ellipse cx="20" cy="114" rx="8" ry="11"/><ellipse cx="83" cy="100" rx="7" ry="10"/></g>
+        <path d="M-32 74q26-10 55 5M55 59q17-14 31-7" stroke-width="8" fill="none"/>
+      </g>
+      <g class="goose-wow"><ellipse cx="3" cy="103" rx="37" ry="40" fill="white"/><ellipse cx="72" cy="94" rx="28" ry="33" fill="white"/><path d="M13 105v4M79 95v5" stroke-width="11"/><use href="#drop" transform="translate(-65 67) scale(.85)"/></g>
+      <g class="goose-squint" fill="none" stroke-width="9"><path d="M-28 80 17 108-28 124M80 70 55 101l35 9M-29 52q16-3 27 6m50-6 19-13"/></g>
+      <g id="glasses" stroke-width="9" fill="none">
+        <path d="M-80 111-46 96l4 27q4 30 32 30l25-1q28-1 26-32l-1-31-86 7ZM42 101q6-10 13 0m-1-14 53-4q6 45-9 48l-20 5q-19 1-24-49Z"/>
+        <g stroke="#fff" opacity=".63" stroke-width="6"><path d="m-31 119 16-19m-9 33 11-11m79-19 10-12"/></g>
+      </g>
+      <g class="beak-closed" stroke-width="6">
+        <path fill="#ffa435" d="M11 162q22 48 109 13 15-7 4-10Z"/>
+        <path d="M46 131q-26 4-38 30 23 19 84 14l49-4q20-4 8-18c-10-14-39-2-65-16q-23-13-38-6Z" fill="url(#beak)"/>
+        <path d="m60 145 6 2M8 153q-6 4-6 13" stroke-width="5"/>
+        <path d="m91 149 31 5" stroke="#fff193" stroke-width="4"/>
+      </g>
+      <g class="beak-open" stroke-width="6">
+        <path fill="#702338" d="M111 143Q68 177 117 216L40 204 8 163 77 138Z"/>
+        <path d="M45 196q32-38 64 13l-29 7Z" fill="#ff7074" stroke-width="4"/>
+        <path d="M10 158c11 35 40 25 105 48q28 11 9 21-68 21-114-69Z" fill="#ff9d31"/>
+        <path d="M5 160q13-38 52-34l80-11q17 0 18 16-9 9-150 29Z" fill="url(#beak)"/>
+        <path d="m60 138 5 1"/>
+      </g>
+      <g id="noseClip" display="none" stroke-width="4.7">
+        <g transform="translate(66 119) rotate(24)">
+          <path fill="#ff748a" d="M-21-52-9-54 7-1 17 25 2 31-8 4Z"/>
+          <path fill="#ff9eb2" d="M19-56 4 2-6 32-20 28-8 1 6-58Z"/>
+          <path d="M8-43 1-14" stroke="#ffede1" stroke-width="3"/>
+          <circle r="9.7" fill="#91a9c6"/><circle r="3.7" stroke-width="2.7" fill="#fffbde"/>
+        </g>
+      </g>
+    </g>`;
+
+  const goose = `<g id="goose" class="actor" data-face="still" stroke="${I}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"><g id="goosePose">${gooseBody}${gooseHead}</g></g>`;
+
+  const grocery = `
+    <g id="groceries">
+      <use href="#leek" transform="translate(141 341) rotate(12)"/>
+      <use href="#leek" transform="translate(160 348) rotate(29) scale(.95)"/>
+      <g id="fish" transform="rotate(20 189 327)" stroke-width="5">
+        <path d="M177 369q-25-14-29-58l18 12 8-20q9-58 48-60 28 48-23 106Z" fill="#77b4dc"/>
+        <path d="M217 252Q220 292 177 357l8 8Q242 313 217 252" fill="#d3ebee" stroke="none"/>
+        <path d="M178 293q12 16 31 16m-30-2-7 9m16-1-6 10m22-51 4 4m-12-6 13-13"/>
+        <circle cx="195" cy="275" r="13" fill="white"/><circle cx="191" cy="278" r="4" fill="${I}" class="fishPupil"/>
+        <path d="M207 264l6 1"/>
+      </g>
+      <path d="M97 355c-5-100 95-100 95 0" stroke-width="12"/>
+      <path d="M97 355c-5-100 95-100 95 0" stroke="#69eed8" stroke-width="4.5"/>
+      <path d="M50 331h175l-17 105q-1 14-19 14H81q-14 0-15-14Z" fill="url(#tote)"/>
+      <path d="M58 353h162m-145 7 13 81m21-81 8 81m26-81v81m35-81-6 81m33-81-9 81M66 380h148M70 413h140" stroke="#b1fff1" stroke-width="7" opacity=".58"/>
+      <path d="M60 347h159" stroke-width="5"/>
+      <g stroke-width="4"><path d="M107 401q19-28 52-3l15-12v28l-16-11q-29 29-51-2Z" fill="#fffde9"/><circle cx="122" cy="400" r="2.5" fill="${I}"/></g>
+    </g>`;
+
+  const catBody = `
+    <g id="catTail" fill="none" stroke-width="49">
+      <path id="tailPath" d="M-52 409Q-169 469-159 348c1-46-51-41-46-7"/>
+      <use href="#tailPath" stroke="#fbac38" stroke-width="36"/>
+      <use href="#tailPath" stroke="#e2772c" stroke-width="36" stroke-linecap="butt" stroke-dasharray="20 29"/>
+    </g>
+    <path d="M-84 406q-38 14-30 43 41 9 76-2l5-38Zm116 10-3 31q32 10 76 0l-9-37Z" fill="#7e4574"/>
+    <path d="M-89 438h12m19-3h3M43 437h12" stroke="#f0a1b6" stroke-width="5"/>
+    <path d="M-98 334Q-125 387-120 418q123 28 241 0 5-58-26-94Z" fill="#774e98"/>
+    <path d="M-77 369q-6 24-8 53m60-49-3 54m84-52 13 48" opacity=".54" stroke-width="5"/>
+    <path d="M-83 228q-62 13-68 78 2 31 43 57l-6 21q108 11 120-12 25 24 110 11l-13-52 31-30q-3-72-78-79Z" fill="url(#lilac)"/>
+    <path d="M-135 281q19-32 50-12 94 63 192-4l-21-33-179-3Z" fill="#85499b" stroke="none"/>
+    <path d="M-108 363q40 16 68-20l-41-45m-16-15 16 15-24 17M84 270l7 48 12 13M5 271l1 101" stroke-width="5.5"/>
+    <path d="M-83 289Q-68 244 1 261 86 234 74 298l-61-13-37 10-12-7-27 15Z" fill="#fff4e3" stroke-width="5"/>
+    <g stroke-width="4" fill="#ffd060"><circle cx="5" cy="314" r="6"/><circle cx="6" cy="347" r="6"/></g>
+    <path d="M-80 315q21 6 24 31l-11 12q-24 6-34-25Z" fill="#f39c38" stroke-width="6"/>
+    <path d="M-66 324q20-31 48-17 16 10 0 20 6 11-8 14-13 19-38 6Q-75 340-66 324Z" fill="#fff5e4" stroke-width="5.5"/>
+    <path d="m-18 327-11-1m3 15-10-5M-122 316l20 14" stroke-width="4"/>
+    <g>${Array.from({length: 11}, (_, i) => `<use href="#pearl" transform="translate(${(i - 5) * 15.4 - 4} ${285 - (i - 5) ** 2 * 1.45})"/>`).join('')}</g>
+    ${grocery}
+    <path d="M83 286q14-25 43 0 16 17 1 27-2 15-17 10-15 10-22-3-23-3-5-34Z" fill="#fff5e1" stroke-width="6"/>
+    <path d="m90 319 3-13m17 17 1-11m16 2-1-8" stroke-width="4.5"/>`;
+
+  function catEye(side) {
+    return `<g transform="translate(${side * 61 - 14} 140) scale(${side} 1)">
+      <path fill="#fffef2" d="M-34 2q2 29 33 29 32 0 40-41Z" stroke-width="6"/>
+      <g class="catPupil" stroke="none" fill="${I}"><path d="M-14-1q-6 23 8 23Q6 21 4-4Z" transform="translate(${side * -8} 0)"/></g>
+      <path d="M-32 2 Q31-4 48-17M30-8l4-13M18-5l3-11" fill="none" stroke-width="8"/>
+      <path d="M-18-22q18-12 41-14" fill="none" stroke-width="6"/>
+    </g>`;
+  }
+  const catHead = `
+    <g id="catHead">
+      <use href="#kittyShape" fill="url(#ginger)"/>
+      <g clip-path="url(#kittyClip)" stroke="none">
+        <path fill="#ed7829" d="M-31 38Q-12 148-1 37ZM-85 25q58 101 45 11ZM29 35q-13 88 40-5M-165 129l39 16-30 2m1 15 35 8-32 7m322-47-56 20 49 1m5 11-50 13 56 8Z"/>
+        <path fill="#fffae8" d="M-156 187Q-112 193-26 150 37 158 63 171 134 195 166 167L128 264-78 285Z"/>
+        <path fill="#b75b62" opacity=".29" d="M-164 183Q-40 300 159 191L0 309Z"/>
+        <path fill="#f7805b" d="M-135 171q35-13 43 6t-40 14m239-21q-39-7-43 12c4 21 67 6 43-12Z"/>
+        <path stroke="#de6045" stroke-width="3" d="m-118 177-6 8m15-10-5 9m192-5-6 9m21-11-7 9m20-10-5 8"/>
+        <path fill="none" stroke="#ffeaaa" stroke-width="8" d="M-80 77q22-15 39-17"/>
+      </g>
+      <use href="#kittyShape" fill="none"/>
+      <path d="M-122 94q-6-28-1-67 34 15 50 34m148 1q19-22 45-30 6 35-1 67" fill="#ff8d86" stroke="#9e4546" stroke-width="5.5"/>
+      <path d="m-149 182-43-14m45 29-38 4m311-11 60-20m-55 34 52 4" stroke-width="5"/>
+      <g class="cat-normal">${catEye(-1)}${catEye(1)}</g>
+      <g class="cat-wow">
+        <ellipse cx="-76" cy="133" rx="41" ry="45" fill="white"/><ellipse cx="52" cy="130" rx="45" ry="47" fill="white"/>
+        <path d="M-68 131v7m104-9v8" stroke-width="12"/>
+        <path d="m-106 82-12-13m196 1 18-11"/>
+        <use href="#drop" transform="translate(111 95) scale(.91)"/>
+      </g>
+      <g class="cat-squint" stroke-width="8"><path d="M-112 130q41 33 74-4m55-5q23 37 77 5M-95 94l26 10m108-1 13-10M-97 143l-7 9m175-12 8 8"/></g>
+      <g class="cat-mouth"><path d="M-61 188q18 16 39-5 19 25 45-1M-22 171v12" stroke-width="5.5"/><path d="M-35 209q14-10 30 0" stroke="#bb7265" stroke-width="4"/></g>
+      <g class="cat-open"><ellipse cx="-19" cy="206" rx="32" ry="31" fill="#742642"/><path d="M-40 221q22-22 42 0-18 21-42 0" fill="#ff7383" stroke="none"/><path d="m-40 186 7 12 7-13m21-1 6 15 8-13" fill="#fff" stroke-width="4"/></g>
+      <path d="M-36 165q-3-9 14-8 20-2 16 8l-16 12Z" fill="#793243" stroke-width="4.5"/>
+      <use href="#pearl" transform="translate(129 225) scale(1.35)"/>
+      <g id="respirator" display="none" stroke-width="6">
+        <path d="M-136 163q46 39 112 28 98 11 162-31l2 21q-80 55-164 42-63 3-111-41Z" fill="#3f4c65"/>
+        <path d="M-101 214-56 168Q-21 140 11 166l67 52-49 54h-84Z" fill="#49747d"/>
+        <path d="M-45 181q25-29 51 5" stroke="#8eb7ad" fill="none"/>
+        <circle cx="-15" cy="224" r="29" fill="#c3dde0"/>
+        <path d="M-28 216v14m13-19v24m13-19v14"/>
+        ${[-1,1].map(s => `<g transform="translate(${s * 84 - 13} 232) rotate(${s * 22})">
+          <rect x="-30" y="-31" width="60" height="67" fill="#e2ad37" rx="8"/>
+          <rect x="-33" y="-30" width="66" height="23" rx="5" fill="#435f6a"/>
+          <path d="M-14 1v26m14-26v26m14-26v26"/>
+        </g>`).join('')}
+      </g>
+      <g id="flower" transform="translate(100 69) rotate(13)" stroke-width="5">
+        <path fill="#49b58f" d="M0 2q22-42 57-27Q33 16 0 2ZM-8 0q-44 1-53-24Q-19-29-8 0Z"/>
+        <path d="M-10-23C-3-46 24-39 23-17 52-14 42 16 21 15 24 44-4 47-12 26-37 40-49 7-30 0-49-21-23-37-10-23Z" fill="#ff5f91"/>
+        <path d="M-30 0l12 3m8-26 3 11m30-5-12 9m10 23-10-4m-23 15 3-12"/>
+        <circle r="13" fill="#ffda47"/>
+      </g>
+    </g>`;
+  const cat = `<g id="cat" class="actor" data-face="still" stroke="${I}" stroke-width="7.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><g id="catPose">${catBody}${catHead}</g></g>`;
+  return { defs, goose, cat };
+})();
+</script>
+<script>
+const Lift = (() => {
+  'use strict';
+  const mix = (a, b, t) => a + (b - a) * t;
+  const defs = `
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#74bdcb"/><stop offset=".21" stop-color="#a3e4e3"/><stop offset=".61" stop-color="#92d9dc"/><stop offset="1" stop-color="#60abbc"/></linearGradient>
+    <linearGradient id="panel" y2="0" x2="1"><stop stop-color="#528ba1" stop-opacity=".52"/><stop offset=".08" stop-color="#4589a0" stop-opacity="0"/><stop offset=".9" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="#d4fffa" stop-opacity=".33"/></linearGradient>
+    <linearGradient id="cabinFloor" x2="0" y2="1"><stop stop-color="#649ab0"/><stop offset=".55" stop-color="#4b788e"/><stop offset="1" stop-color="#294261"/></linearGradient>
+    <linearGradient id="steel" x2=".7" y2=".2"><stop stop-color="#93b9cc"/><stop offset=".29" stop-color="#edffff"/><stop offset=".33" stop-color="#b9dfed"/><stop offset=".85" stop-color="#b2d6e4"/><stop offset="1" stop-color="#90b5cc"/></linearGradient>
+    <linearGradient id="handrail" x2="0" y2="1"><stop stop-color="#e9ffff"/><stop offset=".36" stop-color="#daedf6"/><stop offset=".38" stop-color="#95bfd2"/><stop offset=".84" stop-color="#6e9cb7"/><stop offset=".86" stop-color="#9dc3d3"/></linearGradient>
+    <linearGradient id="side" x2="0" y2="1"><stop stop-color="#8bcdda"/><stop offset=".34" stop-color="#78c3cf"/><stop offset="1" stop-color="#408ca9"/></linearGradient>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#fffedc" stop-opacity=".56"/><stop offset="1" stop-color="#fffbd1" stop-opacity="0"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#ffffdc" stop-opacity=".78"/><stop offset="1" stop-color="#fffbce" stop-opacity="0"/></radialGradient>
+    <pattern id="dither" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><circle r="1.1" cx="3" cy="3" fill="#15486c"/></pattern>
+    <pattern id="speaker" width="10" height="9" patternUnits="userSpaceOnUse" x="-35"><circle r="2.3" cx="5" cy="4" fill="#395769"/></pattern>
+    <g id="noFarts" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="-59" y="-63" width="121" height="142" rx="6" fill="#235874" opacity=".3" transform="translate(3 6)"/>
+      <rect x="-59" y="-63" width="121" height="142" rx="4" fill="#fffce6" stroke="#345570" stroke-width="3.5"/>
+      <path fill="#ffdd91" opacity=".77" d="M-36-76h71l-3 7 4 3-2 5 1 9h-72l2-8-3-4 4-8Z"/>
+      <g transform="translate(-26 -4) rotate(-20) scale(.37 .4)" stroke-width="9" stroke="#223347">${Ink.puff}</g>
+      <path d="M-20 2-31-2m11 11-9 5m44 43 23 0m-72 0h36" fill="none" stroke="#24445e" stroke-width="5"/>
+      <circle cy="-4" r="41" fill="none" stroke="#fa4d46" stroke-width="8"/>
+      <path d="M-29-33 29 25" stroke="#fa4d46" stroke-width="8"/>
+    </g>`;
+
+  // All stage coordinates are in CSS pixels; smaller ratios pack the cast in two rows.
+  function layout(w, h) {
+    const ratio = w / h;
+    const stack = Math.min(1, Math.max(0, (1.07 - ratio) / .5));
+    const u = Math.min(h / 900, w / 720);
+    const p = Math.min(h / 941, w / mix(914, 607, stack));
+    const n = Math.min(h / mix(947, 1149, stack), w / mix(1002, 628, stack));
+    const d = Math.min(h * .408, w * mix(.31, .367, stack));
+    const x = w / 2;
+    const feet = h * mix(.821, .796, stack);
+    const fg = (x, y, s, height) => ({ x, y: y - s * height, s, base: y });
+    const pig = fg(x, feet, p, 482);
+    const goose = fg(x - d, h * mix(.821, .703, stack), n * (1 + .035 * stack), 524);
+    const cat = fg(x + d, h * mix(.813, .637, stack), n, 455);
+    return { w, h, x, u, p, n, d, stack, pig, goose, cat, floor: h * mix(.733, .596, stack) };
+  }
+
+  function controls(x, y, scale) {
+    return `<g id="panelBox" transform="translate(${x} ${y}) scale(${scale})" stroke="#33546e" stroke-linejoin="round" stroke-width="4">
+      <rect x="-63" y="-51" width="132" height="346" rx="19" fill="#22516d" opacity=".3" stroke="none"/>
+      <rect x="-66" y="-57" width="132" height="344" rx="16" fill="#7494ac"/>
+      <rect x="-65" y="-57" width="131" height="339" rx="16" fill="url(#steel)"/>
+      <path d="M-58 253V-37q0-12 9-12h95" stroke="#fdffff" stroke-width="4" fill="none"/>
+      <rect x="-53" y="-41" width="106" height="69" fill="#18233a" rx="8"/>
+      <path d="M-53 19V-30q0-11 9-11h75L-35 26h-12Z" fill="#38546d" stroke="none" opacity=".49"/>
+      <g fill="#ff7b50" stroke="none"><path id="upLight" d="m-44-7 13-18 13 18h-7V9h-12V-7Z"/>
+        <g id="digits"></g>
+      </g>
+      <rect x="-35" y="37" width="70" height="27" fill="url(#speaker)" stroke="none"/>
+      <g stroke-width="3.5">${Array.from({ length: 12 }, (_, i) => {
+        const number = (5 - Math.floor(i / 2)) * 2 + 1 + i % 2;
+        return `<g transform="translate(${i % 2 ? 24 : -24} ${87 + Math.floor(i / 2) * 34})"><circle cy="3" r="14" fill="#7198af"/><circle r="14" id="call${number}" fill="#d5eef3"/><path d="M-9-3q0-6 9-6" stroke="white" fill="none" stroke-width="2.6"/><text fill="#38546d" y="5" text-anchor="middle" stroke="none" font-size="15" font-family="Arial, sans-serif" font-weight="bold">${number}</text></g>`;
+      }).join('')}</g>
+    </g>`;
+  }
+  function numeral(n, dx) {
+    const mask = [63, 6, 91, 79, 102, 109, 125, 7, 127, 111][n];
+    const bars = ['M5 0h12', 'M21 4v11', 'M21 23v11', 'M5 38h12', 'M1 23v11', 'M1 4v11', 'M5 19h12'];
+    return `<g transform="translate(${dx} -26)">${bars.map((d, i) => `<path d="${d}" stroke="#ff7952" stroke-width="5" stroke-linecap="square" opacity="${mask & 1 << i ? 1 : .11}"/>`).join('')}</g>`;
+  }
+  function setFloor(floor) {
+    const digits = document.getElementById('digits');
+    if (!digits) return;
+    digits.innerHTML = numeral(Math.floor(floor / 10), -9) + numeral(floor % 10, 21);
+    for (let i = 1; i <= 12; i++) {
+      document.getElementById('call' + i).setAttribute('fill', floor === i ? '#ffbe2b' : '#d5eef3');
+    }
+  }
+
+  function room({ w, h, x, u, stack, floor }) {
+    const edge = Math.min(w * .11, h * .185);
+    const ceiling = h * mix(.109, .129, stack);
+    const depth = h * .062;
+    const rail = floor - h * mix(.188, .151, stack);
+    const thick = u * 28;
+    const bw = w - edge * 2;
+    const stroke = 3.7 * u;
+    const trim = '#3f778f';
+    const panels = Array.from({length: 4}, (_, i) => {
+      const left = edge + bw * i / 4;
+      const width = bw / 4;
+      return `<g transform="translate(${left} ${ceiling})">
+        <rect width="${width}" height="${floor - ceiling}" fill="url(#panel)"/>
+        <path d="M0 0v${floor - ceiling}" stroke="${trim}" stroke-width="${stroke * .8}"/>
+        <path d="M${stroke} 0v${floor - ceiling}" stroke="#cdf9ed" opacity=".6" stroke-width="${stroke}"/>
+        <path d="M${width * .06} ${floor - ceiling}v${-.37 * h}L${width * .24} ${.19 * h}V${floor - ceiling}Z" fill="white" opacity=".06"/>
+      </g>`;
+    }).join('');
+    const side = `<g>
+      <path d="M0 0 ${edge} ${ceiling}V${floor}L0 ${floor + depth}Z" fill="url(#side)"/>
+      <path d="M0 ${floor * .55} ${edge} ${floor * .2}v${h * .126}L0 ${floor * .82}Zm0 ${floor * .4} ${edge * .75} ${floor * .2} 0 ${floor * .48}" fill="white" opacity=".105"/>
+      <path d="M0 ${floor + depth}l${edge} ${-depth}v${-25 * u}L0 ${floor + depth - 33 * u}Z" fill="#366581"/>
+      <path d="M0 ${floor + depth - 29 * u}l${edge} ${-depth + 5 * u}" stroke="#b7dce1" stroke-width="${stroke * 1.9}"/>
+      <path d="M${edge} ${ceiling}V${floor}" stroke="${trim}" stroke-width="${stroke * 1.35}"/>
+      <path d="M${edge - 8 * u} ${ceiling}V${floor - 27 * u}" stroke="#3e89a1" stroke-width="${stroke * 1.5}" opacity=".6"/>
+      <path d="M0 ${rail + depth}l${edge} ${-depth}" stroke="#204b69" stroke-width="${thick}" opacity=".28"/>
+      <path d="M-4 ${rail + depth * .56}L${edge} ${rail - 2}v${thick}L-4 ${rail + depth * .56 + thick * 1.31}Z" fill="#92bbd0" stroke="#346686" stroke-width="${stroke}"/>
+      <path d="M-4 ${rail + depth * .56 + stroke * 1.6}L${edge} ${rail + stroke * 1.5}" stroke="#ebfffa" stroke-width="${stroke * 2.1}"/>
+      <path d="M0 ${ceiling * .19} ${edge} ${ceiling}v${10 * u}L0 ${ceiling * .19 + 17 * u}Z" fill="${trim}"/>
+    </g>`;
+    const signScale = Math.min(u * 1.07, edge / 164);
+    const panelScale = Math.min(u * 1.06, edge / 165);
+    const signY = h * mix(.322, .383, stack);
+    const propX = w / h > 1.97 ? x - h * .745 : edge * .51;
+    const grid = Array.from({length: 13}, (_, i) => {
+      const t = (i - 6) / 9;
+      return `<path d="M${x + t * w} ${floor}L${x + t * w * 1.67} ${h}"/>`;
+    }).join('');
+    return `<rect width="${w}" height="${h}" fill="url(#wall)"/>
+      ${panels}
+      <path fill="url(#dither)" opacity=".22" d="M0 ${ceiling}h${w}v${h * .17}L${x} ${ceiling + 7} 0 ${h * .31}Z"/>
+      <rect x="0" y="${floor}" width="${w}" height="${h - floor}" fill="url(#cabinFloor)"/>
+      <g fill="none" stroke="#193454" stroke-width="${2.8 * u}" opacity=".27">${grid}
+        ${[.14, .36, .69].map(t => `<path d="M0 ${mix(floor, h, t)}h${w}"/>`).join('')}
+      </g>
+      <rect x="0" y="${floor - 26 * u}" width="${w}" height="${26 * u}" fill="#355a75"/>
+      <rect x="0" y="${floor - 26 * u}" width="${w}" height="${7 * u}" fill="#a6d2de"/>
+      <rect x="0" y="${rail + thick * .88}" width="${w}" height="${thick}" opacity=".28" fill="#30557c"/>
+      <rect x="0" y="${rail}" width="${w}" height="${thick}" fill="url(#handrail)" stroke="#346686" stroke-width="${stroke}"/>
+      ${side}<g transform="translate(${w} 0) scale(-1 1)">${side}</g>
+      <path d="M0 0h${w}v${ceiling * .23}L${w - edge} ${ceiling}H${edge}L0 ${ceiling * .23}Z" fill="#86b5c3" stroke="#416b81" stroke-width="${stroke}"/>
+      <path d="M0 0h${w}L${w - edge} ${ceiling * .85}H${edge}Z" fill="#6aa0b6"/>
+      <path d="M${edge} ${ceiling}h${bw}" stroke="#487f98" stroke-width="${stroke * 3}"/>
+      <path d="M${edge} ${ceiling - 5 * u}h${bw}" stroke="#c0eced" stroke-width="${stroke}"/>
+      <path d="M${w * .22} -3h${w * .56}L${w * .724} ${ceiling * .65}H${w * .276}Z" fill="#fefed1" stroke="#43637b" stroke-width="${stroke * 1.7}" stroke-linejoin="round"/>
+      <path d="M${w * .24} 0h${w * .52}L${w * .714} ${ceiling * .56}H${w * .286}Z" fill="#fffefa"/>
+      <ellipse cx="${x}" cy="${ceiling * .4}" rx="${w * .43}" ry="${ceiling * 2.4}" fill="url(#glow)"/>
+      <path d="M${w * .28} ${ceiling * .56}h${w * .44}L${w * .93} ${floor}H${w * .07}Z" fill="url(#sky)" opacity=".5"/>
+      <use href="#noFarts" transform="translate(${propX} ${signY}) rotate(-7) scale(${signScale})"/>
+      ${controls(w - propX, signY - u * 16, panelScale)}`;
+  }
+
+  function shadow(info, width) {
+    return `<g transform="translate(${info.x} ${info.base - info.s * 4}) scale(${info.s})" fill="#182e4b"><ellipse rx="${width}" ry="26" opacity=".26"/><ellipse rx="${width * .79}" ry="17" opacity=".32"/></g>`;
+  }
+  function mount(svg) {
+    svg.innerHTML = `<defs>${defs}${Pig.defs}${Neighbors.defs}</defs>
+      <g id="room"></g><g id="shadows"></g>
+      <g id="gooseWrap">${Neighbors.goose}</g>
+      <g id="catWrap">${Neighbors.cat}</g>
+      <g id="gasTrail" stroke="${Ink.line}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <g id="whiff" transform="translate(83 387) rotate(-23)"><g transform="translate(0 8) scale(1.08 1.16)">${Ink.puff}</g><circle cx="190" cy="29" r="10" fill="#b3ee52" stroke-width="5"/><circle cx="209" cy="10" r="5.5" fill="#b3ee52" stroke-width="4"/></g>
+        <g id="twitch" stroke-width="6" fill="none"><path d="m-156 282-20 11 13 8-18 16m340-52 18 7-10 12 18 8"/><path d="m-186 262-15 7m-2 24-15 1"/></g>
+      </g>
+      <g id="pigWrap">${Pig.figure}</g>`;
+    return function resize(info, floor = 1) {
+      svg.setAttribute('viewBox', `0 0 ${info.w} ${info.h}`);
+      svg.querySelector('#room').innerHTML = room(info);
+      svg.querySelector('#shadows').innerHTML = shadow(info.goose, 189) + shadow(info.cat, 183) + shadow(info.pig, 152);
+      for (const id of ['gooseWrap', 'catWrap', 'gasTrail', 'pigWrap']) {
+        const o = info[id.replace('Wrap', '')] || info.pig;
+        svg.querySelector('#' + id).setAttribute('transform', `translate(${o.x} ${o.y}) scale(${o.s})`);
+      }
+      setFloor(floor);
+    };
+  }
+  return { mount, layout, setFloor };
+})();
+</script>
+<script>
+const Stage = (() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const game = $('game');
+  $('logo').insertAdjacentHTML('beforeend', Ink.logo());
+  document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = Ink.icon(el.dataset.icon); });
+  const resizeStage = Lift.mount($('lift'));
+  const canvas = $('fx');
+  const ctx = canvas.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const bubble = $('speech');
+  const pupils = document.querySelectorAll('.pigPupil');
+  const target = { x: 0, y: 0, time: -10000 };
+  const sin = Math.sin;
+  const move = (id, t) => $(id).setAttribute('transform', t);
+  let floor = 1, view, message;
+  function layout() {
+    const w = game.clientWidth, h = game.clientHeight;
+    if (!w || !h) return;
+    view = Lift.layout(w, h);
+    resizeStage(view, floor);
+    const ratio = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(w * ratio);
+    canvas.height = Math.round(h * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    if (message) placeSpeech();
+  }
+  layout();
+  new ResizeObserver(layout).observe(game);
+  game.addEventListener('pointermove', e => {
+    target.x = (e.clientX / view.w - .5) * 2;
+    target.y = (e.clientY / view.h - .5) * 2;
+    target.time = performance.now();
+  });
+  function placeSpeech() {
+    const { w, h, cat, goose, pig } = view;
+    const who = message.who;
+    const person = who === 'pig' ? pig : ['cat', 'wall', 'fish'].includes(who) ? cat : goose;
+    const half = bubble.offsetWidth / 2;
+    const x = Math.max(half + 12, Math.min(w - half - 12, person.x));
+    const height = bubble.offsetHeight;
+    let y = Math.max(.11 * h, person.y - height - h * .009);
+    const cue = $('cue').getBoundingClientRect();
+    const clashes = x + half > cue.left - 6 && x - half < cue.right + 6;
+    if (clashes) y = Math.max(cue.bottom + cue.height * .42, y);
+    const low = game.dataset.mode === 'home' || (clashes && y + height > person.y + 76 * person.s);
+    bubble.classList.toggle('below', low);
+    if (low) y = Math.min(h * .714 - height * .5, $('game').clientHeight * .78 - height);
+    bubble.style.left = `${x}px`;
+    bubble.style.top = `${y}px`;
+    bubble.style.setProperty('--tilt', `${person === cat ? 4 : -4}deg`);
+  }
+  function speak(who, text, seconds, mood = '') {
+    message = { who, left: seconds };
+    bubble.hidden = false;
+    bubble.className = `speech ${mood}`;
+    bubble.textContent = text;
+    placeSpeech();
+  }
+  function hush() { message = null; bubble.hidden = true; }
+  function face(id, value) {
+    if ($(id).dataset.face !== value) $(id).dataset.face = value;
+  }
+  function pose(state, dt) {
+    const { mode, trip, now, poke, finale } = state;
+    const reduced = reduce.matches;
+    const home = mode === 'home';
+    const riding = mode === 'ride';
+    const end = mode === 'finale' ? trip.ended : '';
+    const t = reduced ? 0 : now;
+    const rough = riding && trip.gas > 80;
+    const shock = !!(riding && trip.stun > 0 || end === 'rocket' || end === 'busted');
+    const who = home ? poke?.who : riding && trip.loud ? trip.event.who : '';
+    const preparing = riding && trip.preparing ? trip.event.who : '';
+    const noise = riding && trip.loud && trip.event.sound;
+    const releasing = home ? who === 'pig' : riding && trip.held;
+    const dancing = noise === 'dance' || noise === 'disco';
+    const alarmed = noise === 'fish' || noise === 'alarm';
+    const solo = end === 'blame';
+    const launch = !reduced && end === 'rocket';
+    const rise = launch ? Math.pow(Math.min(1, Math.max(0, finale - .21) / .84), 2) * view.h : 0;
+    const gusto = shock ? 1 : 0;
+    const chaos = reduced ? 0 : shock ? (riding ? Math.max(0, trip.stun - .43) : Math.max(0, 1 - finale)) : noise === 'drill' ? .48 : 0;
+    const jumping = Math.abs(sin(t * 10));
+    face('pig', shock ? 'busted' : releasing ? 'ecstasy' : end ? 'smug' : 'tense');
+    face('cat', shock || solo || alarmed ? 'shock' : who === 'cat' || dancing ? 'loud' : 'still');
+    face('goose', shock || alarmed || solo ? 'shock' : who === 'goose' || dancing ? 'loud' : 'still');
+    const equip = (id, visible, delay) => {
+      const obj = $(id);
+      const progress = reduced ? 1 : Math.min(1, Math.max(0, (delay - (trip?.stun || 0)) / .2));
+      obj.style.display = visible && progress ? 'inline' : 'none';
+      if (visible) obj.setAttribute('transform', `translate(0 ${-420 * (1 - progress) ** 2})`);
+    };
+    equip('noseClip', trip && trip.lives < 3, trip?.lives === 2 ? .72 : 2);
+    equip('respirator', trip && trip.lives < 2, trip?.lives === 1 ? .68 : 2);
+    const eyesMoving = home && performance.now() - target.time < 1800;
+    const x = eyesMoving ? 13 * target.x : (sin(t * 1.55) > 0 ? 7 : -7);
+    const y = eyesMoving ? 11 * target.y : -3;
+    pupils.forEach(p => p.setAttribute('transform', `translate(${x} ${y})`));
+    const blink = !reduced && t % 4.38 < .118 ? .16 + .84 * Math.abs((t % 4.38 - .059) / .059) : 1;
+    move('pigEyes', `translate(0 ${142 * (1 - blink)}) scale(1 ${blink})`);
+    const shiver = (!reduced && (rough || releasing)) ? 3.6 : .65;
+    const relief = !reduced && releasing;
+    const squish = relief ? .022 * sin(t * 32) - .045 : rough && !reduced ? .03 * sin(t * 11) : 0;
+    const wobble = relief ? -6 + sin(t * 16) * 3 : sin(t * 2.7) * 1.75;
+    const bodyAngle = !reduced && end === 'busted' ? -6 * sin(finale * 16) * Math.max(0, 1 - finale * .6) : 0;
+    move('pigPose', `translate(0 ${-rise / view.p}) rotate(${bodyAngle} 0 360) translate(0 482) scale(${1 - squish} ${1 + squish}) translate(0 -482)`);
+    move('pigHead', `translate(${sin(t * 31) * shiver} ${sin(t * 5.4) * 3}) rotate(${wobble} 0 285)`);
+    move('pigHands', `translate(${sin(t * 28)} ${sin(t * 5.4) * 2})`);
+    move('pigTail', `rotate(${sin(t * (relief ? 32 : 7)) * 10} 119 400)`);
+    move('spray', `translate(${sin(t * 10) * 3} ${-sin(t * 10) * 3})`);
+    const showGas = (home || releasing || launch && finale < .24);
+    $('whiff').style.display = showGas ? '' : 'none';
+    $('twitch').style.display = !end && !releasing ? '' : 'none';
+    if (showGas) move('whiff', `translate(${75 + 5 * sin(t * 3)} ${378 + 6 * sin(t * 3)}) rotate(${-20 + sin(t * 1.8) * 4}) scale(${relief ? 1.22 : 1 + .04 * sin(t * 3)})`);
+    move('twitch', `translate(${sin(t * 28) * 2} ${sin(t * 25) * 2})`);
+    const bounce = 16 * sin(t * 8);
+    const gAngle = shock || solo ? -12 : dancing ? bounce : preparing === 'goose' ? -8 : who === 'goose' ? 6 + sin(t * 14) * 6 : sin(t * 2.1) * 1.6;
+    const cAngle = shock ? 10 : dancing ? -bounce : preparing === 'cat' ? 7 : who === 'cat' ? -5 + 6 * sin(t * 12) : sin(t * 1.82 + .9) * 2.3;
+    const wing = (shock || dancing || solo) && !reduced ? jumping * 31 : 0;
+    const upset = shock ? 8 : 0;
+    move('goosePose', reduced ? '' : `translate(0 ${-wing}) rotate(${dancing ? bounce * .53 : -upset} 0 490)`);
+    move('catPose', reduced ? '' : `translate(0 ${-wing}) rotate(${dancing ? -bounce * .52 : upset} 0 420)`);
+    move('gooseHead', `rotate(${reduced ? 0 : gAngle} 0 280)`);
+    move('catHead', `rotate(${reduced ? 0 : cAngle} 0 245)`);
+    move('catTail', `rotate(${sin(t * 2.9) * 5} -65 414)`);
+    move('case', `rotate(${-5 + sin(t * 3.1) * (dancing ? 16 : 2.4)} -124 395)`);
+    const fly = reduced ? 0 : noise === 'sneeze' ? 54 * Math.abs(sin(Math.PI * (1 - trip.ratio) * 2)) : gusto * jumping * 42;
+    move('glasses', `translate(0 ${-fly}) rotate(${-fly * .22} 0 140)`);
+    move('flower', `translate(100 ${69 - wing * .6}) rotate(${13 + wing * 2})`);
+    $('fish').style.visibility = noise === 'fish' && !reduced ? 'hidden' : 'visible';
+    $('stage').style.transform = chaos ? `translate(${sin(t * 78) * 6 * chaos}px, ${sin(t * 61) * 5 * chaos}px) scale(1.021)` : '';
+    if (message && (message.left -= dt) <= 0) hush();
+    Effects.paint(dt, state, rise);
+  }
+  return {
+    get view() { return view; },
+    get reduced() { return reduce.matches; },
+    setFloor(n) { if (floor !== n) { floor = n; Lift.setFloor(n); } },
+    ctx, pose, speak, hush
+  };
+})();
+</script>
+<script>
+const Ride = (() => {
+  'use strict';
+  const noises = {
+    sneeze:  ['goose', '啊……啊……', '阿——嚏！！'],
+    ring:    ['goose', '谁给我打钱？', '叮铃铃铃铃！'],
+    opera:   ['cat', '我来吊个嗓。', '喵～～嗷！'],
+    drill:   ['wall', '楼上又装修？', '哒哒哒哒哒！'],
+    laugh:   ['goose', '这笑话好冷。', '鹅鹅鹅鹅鹅！'],
+    dance:   ['cat', '来，跟姨扭！', '动次打次！'],
+    snore:   ['goose', '我眯一秒。', '呼噜——噗！'],
+    cough:   ['cat', '鱼刺卡住了？', '咳！咳咳！'],
+    honk:    ['goose', '我接个电话。', '嘎！嘎！嘎！'],
+    fish:    ['fish', '……鱼动了？', '放！我！下！去！'],
+    karaoke: ['cat', '这首我会！', '咪咪咪咪喵！'],
+    alarm:   ['wall', '超载一克。', '哔啵！哔啵！'],
+    disco:   ['all', '最后一层，起！', '全梯蹦迪！']
+  };
+  const endings = {
+    rocket:  { title: '屁力升天', hint: '屁压涨到 100%', quip: '电梯还在 {n} 楼。你先到了平流层。', shout: '猪！飞！了！', color: '#ffbb49' },
+    busted:  { title: '全梯通缉', hint: '安静时放屁，被抓三次', quip: '你坚持说是鞋响。鱼做了目击证人。', shout: '破案了！', color: '#ff8495' },
+    close:   { title: '死不承认', hint: '剩一颗心到站', quip: '证据不太足，味道倒是很足。', shout: '没抓现行！', color: '#ffb979' },
+    blame:   { title: '甩锅大师', hint: '剩两颗心到站', quip: '鹅总刚要解释，屁股那边又响了一声。', shout: '是鹅总！', color: '#9fd6fa' },
+    ninja:   { title: '无声影帝', hint: '满心到站，神收尾少于六次', quip: '你走后，猫姨给电梯挂了个肠胃科。', shout: '完美潜行！', color: '#bcf16b' },
+    king:    { title: '屁王登基', hint: '满心到站，至少六次神收尾', quip: '物业全票通过：明天开始由你供暖。', shout: '屁王万岁！', color: '#ffe13a' }
+  };
+  const beats = [
+    [2.50, 2.45], [2.05, 2.01], [1.82, 1.80], [2.30, 1.94],
+    [1.66, 1.36], [2.15, 1.75], [1.78, 1.52], [1.68, 1.28],
+    [1.97, 1.62], [1.62, 1.31], [2.10, 1.91]
+  ];
+  const grace = .27;
+  function deck(rng) {
+    const mix = a => {
+      for (let i = a.length - 1; i; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+    const early = mix(['opera', 'ring', 'drill']);
+    const late = mix(['laugh', 'snore', 'honk', 'cough', 'karaoke', 'alarm']).slice(0, 4);
+    const order = ['sneeze', ...early, late[0], 'dance', late[1], late[2], 'fish', late[3], 'disco'];
+    return order.map((sound, i) => {
+      const [who, breath, line] = noises[sound];
+      const [gap, duration] = beats[i];
+      return {
+        sound, who, breath, line,
+        gap: i ? gap + (rng() - .5) * .48 : gap,
+        duration: i ? duration + (rng() - .5) * .31 : duration
+      };
+    });
+  }
+
+  class Trip {
+    constructor(rng = Math.random) {
+      this.deck = deck(rng);
+      this.gas = 38;
+      this.lives = 3;
+      this.score = 0;
+      this.chain = 0;
+      this.maxChain = 0;
+      this.perfect = 0;
+      this.floor = 1;
+      this.phase = 'quiet';
+      this.clock = 0;
+      this.elapsed = 0;
+      this.held = false;
+      this.stun = 0;
+      this.exposed = 0;
+      this.vented = 0;
+      this.releaseAt = -1;
+      this.ended = '';
+      this.queue = [];
+    }
+    get event() { return this.deck[this.floor - 1]; }
+    get loud() { return this.phase === 'noise'; }
+    get covering() { return this.loud && this.held; }
+    get remaining() {
+      const length = this.phase === 'arrive' ? 1 : this.loud ? this.event.duration : this.event.gap;
+      return Math.max(0, length - this.elapsed);
+    }
+    get ratio() { return this.loud ? this.remaining / this.event.duration : 0; }
+    get preparing() { return this.phase === 'quiet' && this.remaining < .95; }
+    emit(type, extras) { this.queue.push({ type, ...extras }); }
+    finish(key) {
+      this.ended = key;
+      this.held = false;
+      if (this.lives && key !== 'rocket') this.score += 200 * this.lives;
+      this.emit('end', { key });
+    }
+    caught() {
+      this.lives--;
+      this.chain = 0;
+      this.stun = 1.18;
+      this.pending = null;
+      this.exposed = 0;
+      this.held = false;
+      this.emit('caught');
+      if (!this.lives) this.finish('busted');
+    }
+    advance() {
+      this.elapsed = 0;
+      if (this.phase === 'quiet') {
+        this.phase = 'noise';
+        this.vented = 0;
+        this.releaseAt = -1;
+        this.exposed = 0;
+        this.emit('noise');
+      } else if (this.phase === 'noise') {
+        // Keep a window open just after the sound stops for a human reaction.
+        this.pending = {
+          good: this.vented >= .23,
+          fine: this.vented >= this.event.duration * .55 && (this.held || this.releaseAt >= this.event.duration - .32)
+        };
+        this.floor++;
+        this.phase = this.floor > this.deck.length ? 'arrive' : 'quiet';
+        this.emit('quiet');
+      } else {
+        this.finish(this.lives === 1 ? 'close' : this.lives === 2 ? 'blame' : this.perfect >= 6 ? 'king' : 'ninja');
+      }
+    }
+    award() {
+      const { good, fine } = this.pending;
+      this.pending = null;
+      if (!good) {
+        this.chain = 0;
+        this.emit('miss');
+        return;
+      }
+      this.chain++;
+      this.maxChain = Math.max(this.maxChain, this.chain);
+      if (fine) this.perfect++;
+      const points = (fine ? 120 : 30) + Math.min(100, (this.chain - 1) * 10);
+      this.score += points;
+      this.emit('combo', { fine, points });
+    }
+    step(dt, down) {
+      this.clock += dt;
+      if (this.stun > 0) {
+        this.stun = Math.max(0, this.stun - dt);
+        return;
+      }
+      const preparing = this.preparing;
+      const before = this.gas;
+      if (this.held && !down && this.loud) this.releaseAt = this.elapsed;
+      this.held = down;
+      if (this.loud) {
+        if (down) {
+          this.vented += dt;
+          this.score += dt * (110 + 14 * Math.min(6, this.chain));
+        }
+      } else {
+        if (this.pending && !down) {
+          this.exposed = 0;
+          this.award();
+        }
+        this.exposed = down ? this.exposed + dt : Math.max(0, this.exposed - dt * 2);
+        if (down && this.exposed >= (this.pending ? grace : .14)) {
+          this.caught();
+          return;
+        }
+      }
+      if (this.phase !== 'arrive') {
+        const pressure = 7.8 + (this.floor - 1) * .43;
+        this.gas = Math.min(100, Math.max(0, this.gas + dt * (pressure - (this.covering ? 30.5 : 0))));
+        if (before < 81 && this.gas >= 81) this.emit('danger');
+        if (this.gas >= 100) {
+          this.finish('rocket');
+          return;
+        }
+      }
+      this.elapsed += dt;
+      if (!preparing && this.preparing) this.emit('breath');
+      if (this.remaining < .00001) this.advance();
+    }
+    tick(seconds, down) {
+      const steps = Math.ceil(seconds * 100);
+      for (let i = 0; i < steps && !this.ended; i++) this.step(seconds / steps, down);
+      const events = this.queue;
+      this.queue = [];
+      return events;
+    }
+  }
+  return { Trip, endings, noises };
+})();
+if (typeof module !== 'undefined') module.exports = Ride;
+</script>
+<script>
+const Sound = (() => {
+  'use strict';
+  const tau = Math.PI * 2;
+  const sin = Math.sin;
+  const rate = 24000;
+  const cache = new Map();
+  const active = new Set();
+  let ctx, master, compressor, muted = false, vent, beat = -1;
+
+  function unlock() {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    if (!ctx) {
+      try { ctx = new Audio(); } catch { return; }
+      master = ctx.createGain();
+      master.gain.value = muted ? 0 : .72;
+      compressor = ctx.createDynamicsCompressor();
+      compressor.threshold.value = -14;
+      compressor.knee.value = 12;
+      compressor.ratio.value = 4;
+      compressor.connect(master).connect(ctx.destination);
+    }
+    if (ctx.state !== 'running') ctx.resume().catch(() => {});
+  }
+  function setMuted(value) {
+    muted = value;
+    if (ctx) master.gain.setTargetAtTime(muted ? 0 : .72, ctx.currentTime, .009);
+  }
+  function stop() {
+    for (const source of active) source.stop();
+    active.clear();
+    vent = null;
+    beat = -1;
+  }
+  function play(source, duration, volume, delay = 0, attack = .008, release = .035) {
+    const g = ctx.createGain();
+    const start = ctx.currentTime + delay;
+    const end = start + duration;
+    source.connect(g).connect(compressor);
+    g.gain.setValueAtTime(0, start);
+    g.gain.linearRampToValueAtTime(volume, start + Math.min(duration / 4, attack));
+    g.gain.setValueAtTime(volume, end - Math.min(duration * .7, release));
+    g.gain.exponentialRampToValueAtTime(.0001, end);
+    active.add(source);
+    source.onended = () => { active.delete(source); g.disconnect(); };
+    source.start(start);
+    source.stop(end + .002);
+    return { source, gain: g.gain };
+  }
+  function note(freq, endFreq, duration, volume, delay = 0, type = 'sine', decay = duration) {
+    if (!ctx) return;
+    const o = ctx.createOscillator();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+    o.frequency.exponentialRampToValueAtTime(endFreq, ctx.currentTime + delay + duration);
+    play(o, duration, volume, delay, .006, decay);
+  }
+  const bell = (f, v, dt = 0, length = .36) => {
+    note(f, f * .996, length, v, dt);
+    note(f * 2.01, f * 1.998, length * .57, v * .19, dt);
+    note(f * 4.21, f * 4.19, length * .19, v * .08, dt);
+  };
+  function sample(name, seconds, generator) {
+    const b = ctx.createBuffer(1, Math.ceil(seconds * rate), rate);
+    const data = b.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = generator(i / rate, i / data.length);
+    cache.set(name, b);
+  }
+  function wave(name) {
+    if (cache.has(name)) return cache.get(name);
+    let phase = 0, noise = 0, low = 0, jitter = 0;
+    const white = () => Math.random() * 2 - 1;
+    if (name === 'poot') {
+      // A jittery reed opening and closing in bursts, with air leaking between pulses.
+      sample(name, 3, t => {
+        noise += .44 * (white() - noise);
+        const f = 61 + 63 * Math.exp(-t * 11) + 14 * sin(19 * t) + 9 * sin(8 * t + 2) + 21 * t * t / 6;
+        phase += f * (1 + jitter) / rate;
+        if (phase >= 1) { phase--; jitter = white() * .32; }
+        const flap = sin(phase * tau) + .59 * sin(phase * tau * 2 + .8) + .28 * sin(phase * tau * 5);
+        const squelch = sin(phase * tau * 7) * Math.exp(-phase * 4.5);
+        low += .15 * (Math.tanh(2.5 * flap + squelch) - low);
+        const power = .76 + .14 * sin(t * 38) + .09 * sin(t * 84);
+        return (low * .68 + .45 * squelch + noise * (.22 + .7 * Math.max(0, flap))) * power;
+      });
+    } else if (name === 'air') {
+      sample(name, 3, () => { noise += .35 * (white() - noise); low += .09 * (noise - low); return (noise - low) * 1.9; });
+    } else if (name === 'drill') {
+      sample(name, 2.8, t => {
+        const thud = Math.exp(-4 * ((t * 15.5) % 1));
+        noise += .32 * (white() - noise);
+        return thud * (sin(tau * 84 * t) * .65 + 1.3 * noise) + sin(tau * 560 * t + sin(t * 72) * 7) * .14;
+      });
+    } else {
+      const meow = name === 'meow';
+      sample(name, 1, (t, a) => {
+        const freq = meow ? 310 + 280 * sin(3.62 * a) : 345 + 86 * sin(4.4 * a) - 115 * a;
+        phase += freq * (1 + .043 * sin(t * 48)) / rate;
+        const reed = sin(tau * phase) + .68 * sin(2 * tau * phase - .3) + .4 * sin(3 * tau * phase) + .24 * sin(4 * tau * phase);
+        return Math.tanh((meow ? .7 : 1.7) * reed) * Math.pow(Math.max(0, sin(Math.PI * a)), .32) * .8;
+      });
+    }
+    return cache.get(name);
+  }
+  function clip(name, duration, volume, delay = 0, speed = 1, loop = false) {
+    if (!ctx) return;
+    const source = ctx.createBufferSource();
+    source.buffer = wave(name);
+    source.playbackRate.value = speed;
+    source.loop = loop;
+    return play(source, duration, volume, delay, .012, .055);
+  }
+  function fart(enabled, pressure = 30) {
+    if (!ctx) return;
+    if (enabled && !vent) {
+      vent = clip('poot', 6, .56, 0, .94 + Math.random() * .23, true);
+      note(240, 55, .084, .22, 0, 'triangle');
+    } else if (!enabled && vent) {
+      const t = ctx.currentTime;
+      vent.gain.cancelScheduledValues(t);
+      vent.gain.setTargetAtTime(0, t, .013);
+      vent.source.stop(t + .065);
+      vent = null;
+      note(185, 82, .08, .14, 0, 'triangle');
+    }
+    if (vent) vent.source.playbackRate.setTargetAtTime(1.28 - pressure * .005, ctx.currentTime, .045);
+  }
+  function rhythm(duration, parts, fn) {
+    const len = duration / parts;
+    for (let i = 0; i < parts; i++) fn(i, len * i, len);
+  }
+  function cover(name, duration) {
+    if (!ctx) return;
+    const d = duration;
+    switch (name) {
+      case 'sneeze':
+        clip('honk', d * .39, .34, 0, .81);
+        clip('air', d * .49, .57, .03, 1.2);
+        clip('honk', .48, .32, d * .48, 1.65);
+        clip('air', d * .54, .65, d * .46, .71);
+        note(145, 42, .41, .44, d * .46, 'triangle');
+        break;
+      case 'drill': clip('drill', d, .57); break;
+      case 'ring':
+        rhythm(d, 12, (i, dt, l) => {
+          const f = [988, 740, 880, 554, 659, 494][i % 6];
+          bell(f, .24, dt, l * 1.05);
+          note(f, f, l, .1, dt, 'triangle');
+        });
+        break;
+      case 'dance': case 'disco':
+        rhythm(d, 8, (i, dt, l) => {
+          const f = (name === 'disco' ? 1.189 : 1) * [131, 392, 262, 311, 147, 392, 311, 294][i];
+          note(f, f * .99, l, .21, dt, 'triangle', .04);
+          note(f * 2, f * 1.98, l, .13, dt, 'square');
+          if (i % 2 === 0) note(205, 46, .19, .48, dt);
+          else clip('air', .1, .29, dt, 1.4);
+        });
+        break;
+      case 'snore':
+        clip('poot', d * .66, .45, 0, .56);
+        clip('air', d * .68, .33, 0, .46);
+        note(784, 1120, d * .32, .17, d * .68);
+        break;
+      case 'alarm':
+        rhythm(d, 6, (i, dt, l) => note(i % 2 ? 494 : 740, i % 2 ? 460 : 740, l, .23, dt, 'triangle', .05));
+        break;
+      case 'opera': case 'karaoke':
+        rhythm(d, name === 'opera' ? 2 : 5, (i, dt, l) => {
+          const f = [331, 441, 393, 523, 659][i];
+          clip('meow', l, .36, dt, f / 394);
+          note(f * .99, f * 1.08, l, .14, dt, 'triangle');
+        });
+        break;
+      case 'cough':
+        rhythm(d, 4, (i, dt, l) => {
+          clip('honk', l * .74, .35, dt, .52 + i * .02);
+          clip('air', l * .8, .35, dt, .84);
+        });
+        break;
+      default:
+        rhythm(d, name === 'honk' ? 3 : 5, (i, dt, l) => {
+          const speed = (name === 'fish' ? 1.98 : name === 'laugh' ? 1.13 : .82) * (1 + .31 * sin(i * 11));
+          clip('honk', l * .86, .32, dt, speed);
+          note(256 * speed, 185 * speed, l, .2, dt, 'triangle');
+        });
+    }
+  }
+  function fx(id) {
+    if (!ctx || muted) return;
+    switch (id) {
+      case 'start': bell(659, .24, 0, .67); bell(494, .24, .19, 1.1); break;
+      case 'select': note(500, 930, .1, .21); break;
+      case 'pig': clip('poot', .52, .59, 0, 1.3); note(180, 417, .18, .14, .4, 'triangle'); break;
+      case 'goose': clip('honk', .35, .32); clip('honk', .24, .31, .35, 1.24); break;
+      case 'cat': clip('meow', .67, .31, 0, 1.16); break;
+      case 'breath': clip('air', .36, .12, 0, .7); note(293, 349, .16, .085, 0, 'triangle'); break;
+      case 'fine': [659, 988, 1319].forEach((n, i) => bell(n, .14, i * .062, .28)); break;
+      case 'good': bell(784, .16, 0, .25); break;
+      case 'danger': note(523, 523, .14, .15, 0, 'triangle'); note(523, 523, .15, .2, .2, 'triangle'); break;
+      case 'caught':
+        clip('poot', .39, .45, 0, .76);
+        note(350, 137, .45, .25, 0, 'sawtooth');
+        note(354, 138, .47, .15, 0, 'triangle');
+        clip('honk', .36, .29, .48, 1.46);
+        break;
+      case 'rocket':
+        clip('poot', 1.62, .74, 0, .73);
+        clip('air', 1.2, .39, .12, .5);
+        note(120, 1319, 1.21, .29, .08, 'triangle');
+        note(125, 30, .44, .94, 1.04, 'sine');
+        clip('air', .47, .66, 1.04, .35);
+        bell(1046, .2, 1.65, .34);
+        break;
+      case 'busted':
+        [392, 370, 349, 294].forEach((n, i) => {
+          const d = i === 3 ? .84 : .31;
+          note(n, i === 3 ? 156 : n * .98, d, .21, i * .27, 'triangle');
+          clip('honk', d, .18, i * .27, n / 490);
+        });
+        break;
+      case 'win':
+        [440, 554, 659, 880, 659, 880, 1109].forEach((n, i) => {
+          bell(n, .21, i * .155, .46);
+          note(n / 2, n / 2, .28, .18, i * .155, 'triangle');
+        });
+        clip('poot', .35, .32, 1.48, 1.62);
+        break;
+    }
+  }
+  function music(trip) {
+    const b = Math.floor(trip.clock / .268);
+    if (b === beat || !ctx || muted) return;
+    beat = b;
+    if (trip.loud || trip.stun) return;
+    const f = [147, 123.47, 130.81, 110][Math.floor(b / 8) % 4];
+    if (b % 4 === 0) note(f, f * .98, .37, .098, 0, 'triangle');
+    if (b % 4 === 2) [2.5, 3, 3.76].forEach(r => bell(f * r, .036, 0, .17));
+    const scale = [0, 4, 3, 0, 3.76, 0, 2.5, 3, 0, 3.76, 0, 0, 4, 0, 0, 0];
+    const tune = scale[b % scale.length];
+    if (tune) bell(f * tune, .044, 0, .25);
+    if (trip.gas > 81 && b % 2 === 0) note(122, 56, .23, .19);
+  }
+  return { unlock, setMuted, stop, cover, fx, music, fart, pause() { ctx?.suspend().catch(() => {}); }, get muted() { return muted; } };
+})();
+</script>
+<script>
+const Effects = (() => {
+  'use strict';
+  const c = Stage.ctx;
+  const ink = Ink.line;
+  const colors = ['#fff052', '#ff658d', '#74f3ff', '#c3f457', '#e29afa'];
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = arr => arr[Math.floor(rand(0, arr.length))];
+  let pieces = [];
+  let nextPuff = 0, nextWord = 0, nextNote = 0, lastHit = -1;
+  const sin = Math.sin;
+  function piece(type, x, y, vx, vy, r, life, gravity = 0, label = '') {
+    pieces.push({ type, x, y, vx, vy, r, life, gravity, label, age: 0, a: rand(-.3, .3), color: pick(colors) });
+  }
+  function clear() {
+    pieces = [];
+    nextPuff = nextWord = nextNote = 0;
+    lastHit = -1;
+    c.clearRect(0, 0, Stage.view.w, Stage.view.h);
+  }
+  function burst(name) {
+    if (Stage.reduced) return;
+    const { w, h, pig, x, p, u } = Stage.view;
+    if (name === 'confetti') {
+      for (let i = 0; i < 92; i++) piece('paper', rand(0, w), -rand(0, .75 * h), rand(-80, 80) * u, rand(150, 300) * u, rand(6, 14) * u, rand(2, 3.3), h * .48);
+      return;
+    }
+    const debris = name === 'debris';
+    for (let i = 0; i < (debris ? 28 : 13); i++) {
+      piece(debris ? 'rock' : 'star', x + rand(-100, 100) * p, debris ? h * .032 : pig.y + p * 180, rand(-420, 420) * p, rand(-530, 80) * p, rand(11, 28) * p, rand(.65, 1.32), h * 1.66);
+    }
+  }
+  function say(text, color = '#ffec56') {
+    const { x, pig, u } = Stage.view;
+    const r = Math.max(18, 30 * u);
+    piece('text', x, pig.y + 361 * pig.s, 0, Stage.reduced ? 0 : -27 * u, r, .96, 0, text);
+    pieces[pieces.length - 1].color = color;
+  }
+  function path(points, fill, width = 3, stroke = ink) {
+    c.beginPath();
+    for (const [x, y] of points) c.lineTo(x, y);
+    c.closePath();
+    c.fillStyle = fill;
+    c.fill();
+    if (width) { c.strokeStyle = stroke; c.lineWidth = width; c.stroke(); }
+  }
+  function ellipse(x, y, w, h, fill, width = 0) {
+    c.beginPath(); c.ellipse(x, y, w, h, 0, 0, Math.PI * 2);
+    c.fillStyle = fill; c.fill();
+    if (width) { c.lineWidth = width; c.strokeStyle = ink; c.stroke(); }
+  }
+  function word(text, r, color) {
+    c.font = `1000 ${r}px 'PingFang SC','Hiragino Sans GB','Microsoft Yahei',sans-serif`;
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.lineWidth = r * .25; c.strokeStyle = ink; c.strokeText(text, 0, r * .075); c.strokeText(text, 0, 0);
+    c.fillStyle = c.strokeStyle = color; c.lineWidth = r * .043;
+    c.strokeText(text, 0, 0); c.fillText(text, 0, 0);
+  }
+  function particles(dt) {
+    pieces = pieces.filter(p => p.age < p.life);
+    for (const q of pieces) {
+      q.age += dt;
+      q.vy += q.gravity * dt; q.x += q.vx * dt; q.y += q.vy * dt;
+      const k = q.age / q.life;
+      const r = q.r;
+      c.save(); c.translate(q.x, q.y);
+      c.globalAlpha = Math.max(0, Math.min(1, (1 - k) * 3));
+      if (q.type === 'gas') {
+        c.scale(.4 + k, .4 + k);
+        c.rotate(q.a + k);
+        c.globalAlpha *= .89;
+        const cloud = [[0, -r * .46, r * .64], [-r * .59, 0, r * .5], [-r * .3, r * .54, r * .55], [r * .44, r * .47, r * .59], [r * .63, -r * .14, r * .53]];
+        for (const fill of [ink, q.color]) for (const [x, y, size] of cloud) {
+          ellipse(x, y, size, size, fill, fill === ink ? r * .2 : 0);
+        }
+        ellipse(0, 0, .74 * r, .74 * r, q.color);
+        ellipse(-.18 * r, -.73 * r, r * .2, r * .115, '#f3ffaf');
+      } else if (q.type === 'paper' || q.type === 'rock') {
+        c.rotate(q.a + k * 9);
+        const s = .35 + Math.abs(sin(12 * k));
+        path([[-r, -r * s], [r / 3, -r * s], [r / 2, r * s], [-r / 4, r * s]], q.type === 'paper' ? q.color : '#82acbd', Math.max(1.3, r * .19));
+      } else if (q.type === 'star') {
+        c.rotate(k * 4.4);
+        path([[0, -r], [.25 * r, -r / 4], [.85 * r, 0], [r / 4, r / 4], [0, r], [-r / 4, r / 4], [-.85 * r, 0], [-r / 4, -r / 4]], q.color, .16 * r);
+      } else {
+        c.rotate(q.a * (q.type === 'text' ? .37 : 1.5));
+        const f = Stage.reduced ? 1 : 1 + .17 * sin(Math.min(1, k * 4) * Math.PI);
+        word(q.label, r * f, q.color);
+      }
+      c.restore();
+    }
+  }
+  function puff(who, jet) {
+    const { x, y, s } = who;
+    const spread = jet ? rand(-310, 310) : rand(66, 288);
+    const dx = jet ? rand(-50, 50) : 185 + rand(-15, 20);
+    piece('gas', x + dx * s, y + (jet ? 440 : 377) * s, spread * s, (jet ? rand(360, 820) : rand(-241, -89)) * s, (jet ? rand(50, 102) : rand(17, 45)) * s, rand(.52, .91));
+    pieces[pieces.length - 1].color = pick(['#b6ef50', '#9cdc49', '#caef73']);
+  }
+  function streaks(color, t) {
+    const { x, h, w } = Stage.view;
+    c.save(); c.translate(x, h * .49);
+    for (let i = 0; i < 46; i++) {
+      c.rotate(Math.PI / 23);
+      const s = Math.sin(i * Math.PI / 23);
+      const len = .52 / Math.max(Math.abs(s) / h, Math.sqrt(1 - s * s) / w);
+      const inner = len * (.67 + .15 * sin(11 * t + i * 12));
+      path([[inner, 0], [len * 1.2, -len * .034], [len * 1.2, len * .018]], color, 0);
+    }
+    c.restore();
+  }
+  function light(t) {
+    const { w, h } = Stage.view;
+    c.save(); c.globalCompositeOperation = 'screen'; c.globalAlpha = .31;
+    for (let i = 0; i < 4; i++) {
+      const x = (i + .5) / 4 * w;
+      const x2 = x + .46 * w * sin(t * 4.17 + i);
+      path([[x - 12, 0], [x + 12, 0], [x2 + w * .15, h], [x2 - w * .15, h]], colors[i], 0);
+    }
+    c.restore();
+  }
+  function phone(r, v) {
+    const { goose: g } = Stage.view;
+    c.save();
+    c.translate(g.x + 52 * g.s, g.base - (96 + 157 * Math.min(1, Math.sin(Math.PI * r) * 4)) * g.s);
+    c.scale(g.s, g.s); c.rotate(-.25 + .15 * sin(64 * v));
+    c.fillStyle = ink; c.beginPath(); c.roundRect(-31, -50, 62, 106, 10); c.fill();
+    c.fillStyle = '#5ce4a2'; c.fillRect(-24, -38, 48, 78);
+    ellipse(0, 0, 13, 13, 'white'); ellipse(0, 48, 3, 3, 'white');
+    path([[0, -10], [7, 3], [-8, 3]], ink);
+    for (let j = 0; j < 2; j++) {
+      c.scale(-1, 1);
+      path([[37, 0], [47, -26], [62, -12]], '#ffde37', 5);
+    }
+    c.restore();
+  }
+  function fish(t, r) {
+    const { w, h, p, cat, stack } = Stage.view;
+    const x = Math.min(w - 45 * p, cat.x + 157 * p) - Math.sin(Math.PI * r) * (95 + 68 * stack) * p;
+    const y = cat.y + cat.s * 330 - Math.sin(Math.PI * r) * h * .28;
+    c.save(); c.translate(x, y); c.scale(p, p); c.rotate(-.22 + .24 * sin(t * 25));
+    path([[-24, 33], [-43, 64], [4, 56], [42, 65], [18, 18]], '#6495d9', 6);
+    ellipse(0, 0, 42, 57, '#80d4f7', 6);
+    ellipse(-4, 15, 32, 34, '#d5fffb');
+    for (const i of [-1, 1]) {
+      ellipse(i * 19, -30, 21, 25, '#fff', 5);
+      ellipse(i * 13, -27, 5, 6, ink);
+    }
+    ellipse(-3, 11, 23, 14 + sin(t * 22) * 7, '#e47b77', 5);
+    ellipse(-3, 11, 16, 8 + sin(t * 22) * 6, ink);
+    c.restore();
+  }
+  function impact(t, v) {
+    c.save(); c.translate(v.x, v.h * .056); c.scale(v.p, v.p);
+    const pts = Array.from({length: 34}, (_, i) => {
+      const a = i * Math.PI / 17, r = i % 2 ? 1 : 1.3 + .42 * sin(i * 8);
+      return [r * 180 * Math.cos(a), r * 67 * sin(a)];
+    });
+    path(pts, '#30445d', 6);
+    ellipse(0, 0, 175, 70, ink);
+    c.restore();
+    if (lastHit === -1) { burst('debris'); lastHit = t; }
+  }
+  function sunglasses(at) {
+    const { pig } = Stage.view;
+    c.save();
+    c.translate(pig.x, pig.y + pig.s * (130 - 489 * (1 - at) ** 3));
+    c.scale(pig.s, pig.s);
+    for (let i = 0; i < 2; i++) {
+      c.scale(-1, 1);
+      path([[0, -15], [126, -19], [108, 35], [40, 36], [9, -4], [0, -4]], ink, 6);
+      path([[35, 25], [63, -12], [81, -12], [51, 27]], 'white', 0);
+      path([[64, 27], [94, -12], [102, -12], [73, 27]], 'white', 0);
+    }
+    c.restore();
+  }
+  function paint(dt, state, rise) {
+    const { w, h, x, p, pig } = Stage.view;
+    const { trip, finale, mode, poke, now } = state;
+    const t = mode === 'home' ? now : mode === 'ride' ? trip.clock : finale;
+    c.clearRect(0, 0, w, h);
+    c.lineJoin = c.lineCap = 'round';
+    if (Stage.reduced) { particles(dt); return; }
+    const loud = mode === 'ride' && trip.loud;
+    const gas = mode === 'ride' ? trip.held : mode === 'home' && poke?.who === 'pig' && poke.left > .81;
+    const noise = loud ? trip.event.sound : '';
+    if (gas && !nextPuff) {
+      nextPuff = .087; puff(pig, false);
+    }
+    if (gas && !nextWord) {
+      nextWord = .42;
+      piece('syllable', x + 174 * p, pig.y + 372 * p, -51 * p, -144 * p, 29 * p, .8, 0, pick(['噗~', '啵！', '噗叽', '噗！', '嘟～']));
+    }
+    if (loud) {
+      if (['dance', 'disco'].includes(noise)) light(t);
+      if (noise === 'ring') phone(trip.ratio, t);
+      if (noise === 'fish') fish(t, trip.ratio);
+      if (!nextNote) {
+        const { who } = trip.event;
+        const g = who === 'goose' ? Stage.view.goose : Stage.view.cat;
+        const side = who === 'goose' ? -1 : 1;
+        const words = ['opera', 'karaoke', 'dance', 'disco', 'ring'].includes(noise) ? ['♪', '♫'] : noise === 'snore' ? ['Z', 'z'] : ['!', '!!'];
+        piece('syllable', g.x + 63 * g.s * side, g.y + 130 * g.s, 65 * p * side, -174 * p, 38 * p, .95, 0, pick(words));
+        nextNote = .22;
+      }
+    }
+    if (mode === 'ride') {
+      if (trip.stun) streaks('#ff395758', t);
+      else if (trip.gas >= 81 && !loud) streaks('#ff484533', t * .26);
+    }
+    if (mode === 'finale') {
+      if (trip.ended === 'rocket') {
+        if (t > .18 && t < 1.08) {
+          const who = { ...pig, y: pig.y - rise };
+          puff(who, true); puff(who, true);
+        }
+        if (t >= .84) impact(t, Stage.view);
+        streaks('#ffffff61', t);
+      } else if (trip.ended === 'busted') {
+        streaks('#ff506773', t);
+        if (t > .42) fish(t, Math.min(1, (t - .42) / 1.9));
+      } else {
+        if (trip.ended === 'king') light(t);
+        if (trip.ended === 'blame') {
+          if (!nextPuff) { puff(Stage.view.goose, false); nextPuff = .072; }
+        } else sunglasses(Math.min(1, t * 1.42));
+      }
+    }
+    nextNote = Math.max(0, nextNote - dt);
+    nextWord = Math.max(0, nextWord - dt);
+    nextPuff = Math.max(0, nextPuff - dt);
+    particles(dt);
+  }
+  return { say, burst, clear, paint };
+})();
+</script>
+<script>
+const Postcard = (() => {
+  'use strict';
+  const ink = Ink.line;
+  const numeral = "'Arial Rounded MT Bold','Arial Black',system-ui,sans-serif";
+  function make(key, run) {
+    const end = Ride.endings[key];
+    const quip = end.quip.replace('{n}', run.floor);
+    const busted = key === 'busted', rocket = key === 'rocket';
+    const failed = busted || rocket;
+    const hero = failed ? 'busted' : key === 'close' ? 'tense' : key === 'king' ? 'ecstasy' : 'smug';
+    const lines = Array.from({length: 27}, (_, i) => `<path transform="rotate(${i * 13.333} 340 176)" d="M320-280h48l-28 400Z"/>`).join('');
+    const showFace = (id, name) => {
+      if (name === 'shock') return `#${id} .${id}-normal,#${id} .${id}-squint,#${id} .beak-closed,#${id} .cat-mouth { display:none }`;
+      return `#${id} .${id}-wow,#${id} .${id}-squint,#${id} .beak-open,#${id} .cat-open { display:none }`;
+    };
+    const color = end.color;
+    const crown = `<path transform="translate(340 24) rotate(-8)" d="M-46 16-61-16-22-2 0-28 19-2 59-18 48 14Z" fill="#ffda24" stroke="${ink}" stroke-width="6"/>`;
+    const flying = rocket ? 'translate(337 127) rotate(178) scale(.76) translate(0 -162)' : 'translate(333 22) rotate(-3) scale(.78)';
+    const trophy = `<g stroke-width="3" stroke-linecap="round" transform="translate(154 371) scale(1.8)">${Ink.icon('trophy').replace(/<\/?svg[^>]*>/g,'')}</g>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="1130" viewBox="0 0 680 565" fill="${ink}" stroke-linejoin="round" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-weight="900" text-anchor="middle">
+      <defs>${Pig.defs}${Neighbors.defs}
+        <clipPath id="frame"><rect x="4" y="4" width="672" height="555" rx="37"/></clipPath>
+        <clipPath id="photo"><rect width="680" height="204"/></clipPath>
+      </defs>
+      <style>.expression:not(.${hero})${hero === 'tense' ? '' : ',.tension'} {display:none}
+      ${showFace('cat', failed || key === 'blame' ? 'shock' : 'still')}
+      ${busted || key === 'close' ? '#respirator {display:inline}' : ''}
+      ${busted || key === 'close' || key === 'blame' ? '#noseClip {display:inline}' : ''}
+      ${showFace('goose', failed || key === 'blame' ? 'shock' : 'still')}</style>
+      <g clip-path="url(#frame)">
+        <rect width="680" height="565" fill="#fffbed"/>
+        <g clip-path="url(#photo)"><rect width="680" height="220" fill="${color}"/><g fill="white" opacity=".38">${lines}</g>
+          <g transform="translate(70 17) rotate(-9) scale(.89)">${Neighbors.goose}</g>
+          <g transform="translate(587 6) rotate(6) scale(.82)">${Neighbors.cat}</g>
+          <g transform="${flying}">${Pig.figure}</g>
+          ${key === 'king' ? crown : ''}
+          ${rocket || key === 'blame' ? `<g transform="translate(102 196) rotate(-29) scale(.82)" stroke="${ink}" stroke-width="5" stroke-linecap="round">${Ink.puff}</g>` : ''}
+          ${Ink.star(205, 54, 24, '#fff7a2')}${Ink.star(475, 139, 27, '#ffec55')}
+        </g>
+        <path d="M0 201H680" stroke="${ink}" stroke-width="8"/>
+        <g transform="rotate(-3 340 211)">
+          <rect x="226" y="176" width="228" height="47" rx="23" fill="${ink}"/>
+          <text x="341" y="210" font-size="29" fill="white" letter-spacing="4">电梯放屁王</text>
+        </g>
+        <text x="340" y="298" font-size="72" stroke="${ink}" stroke-width="3" letter-spacing="5">${end.title}</text>
+        <text x="340" y="346" font-size="26" font-weight="700">${quip}</text>
+        <path d="M40 372H640" stroke="#bdb7af" stroke-width="3" stroke-dasharray="9 9"/>
+        <g transform="translate(0 31)">${trophy}</g>
+        <text x="338" y="465" font-size="90" font-family="${numeral}">${run.score}</text>
+        <text x="478" y="458" font-size="30">分</text>
+        <text y="523" font-size="25" font-weight="750"><tspan x="133">到达 ${run.floor} 楼</tspan><tspan x="340">最高 ${run.combo} 连放</tspan><tspan x="545">神收尾 ${run.perfect} 次</tspan></text>
+        <path d="M229 502v26m220-26v26" stroke="#c4bbae" stroke-width="3"/>
+      </g>
+      <rect x="5" y="5" width="670" height="554" rx="37" fill="none" stroke="${ink}" stroke-width="10"/>
+    </svg>`;
+    const alt = `${end.title}：${quip} 得分 ${run.score}，到达 ${run.floor} 楼，最高 ${run.combo} 连放，神收尾 ${run.perfect} 次。`;
+    return `<img class="postcard" alt="${alt}" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}" draggable="false">`;
+  }
+  async function save(img, key) {
+    await img.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = Ride.endings[key].color;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0);
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = '电梯放屁王-' + Ride.endings[key].title + '.png';
+    a.click();
+  }
+  return { make, save };
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const game = $('game');
+  const dialog = $('dialog');
+  const control = { space: false, pointer: null };
+  const state = { mode: 'home', now: 0, trip: null, poke: null, finale: 0 };
+  const storageKey = 'elevator-fart-king:1';
+  const history = {};
+  const total = Object.keys(Ride.endings).length;
+  let lastTime = performance.now();
+  let soundOff = false;
+  let best = 0;
+  let record, newBest, activeCard;
+  let lastCue = '', lastHint = '';
+
+  function load() {
+    try {
+      const data = JSON.parse(localStorage.getItem(storageKey) || '{}');
+      soundOff = data.soundOff === true;
+      for (const key of Object.keys(Ride.endings)) {
+        const run = data.history?.[key];
+        if (!run || !['score', 'floor', 'combo', 'perfect'].every(n => Number.isInteger(run[n]) && run[n] >= 0 && run[n] < 100000)) continue;
+        history[key] = run;
+        best = Math.max(best, run.score);
+      }
+    } catch { /* Records are optional in browsers without local storage. */ }
+  }
+  function save() {
+    try { localStorage.setItem(storageKey, JSON.stringify({ soundOff, history })); } catch { /* Keep in-memory records. */ }
+  }
+  function setText(id, text) {
+    const el = $(id);
+    if (el.textContent !== String(text)) el.textContent = text;
+  }
+  function setIcon(id, name) {
+    if ($(id).dataset.icon === name) return;
+    $(id).dataset.icon = name;
+    $(id).innerHTML = Ink.icon(name);
+  }
+  function setSound() {
+    Sound.setMuted(soundOff);
+    setIcon('audio', soundOff ? 'mute' : 'sound');
+    $('audio').setAttribute('aria-label', soundOff ? '打开声音' : '关闭声音');
+  }
+  function mode(name) {
+    state.mode = game.dataset.mode = name;
+    clearInput();
+    Stage.hush();
+    lastTime = performance.now();
+  }
+  function clearInput() {
+    control.space = false;
+    control.pointer = null;
+    game.dataset.hold = 'false';
+  }
+  function start() {
+    closeDialog();
+    Sound.unlock(); Sound.stop(); Sound.fx('start');
+    Effects.clear();
+    mode('ride');
+    Stage.setFloor(1);
+    state.trip = new Ride.Trip();
+    state.poke = null;
+    state.finale = 0;
+    lastCue = lastHint = '';
+    $('punchline').hidden = true;
+    $('result').replaceChildren();
+    document.activeElement?.blur();
+    hud();
+    Stage.pose(state, 0);
+  }
+  function home() {
+    closeDialog();
+    Sound.stop(); Sound.unlock(); Sound.fx('select');
+    Effects.clear();
+    mode('home');
+    Stage.setFloor(1);
+    state.trip = state.poke = null;
+    setText('best', best);
+    $('punchline').hidden = true;
+    $('result').replaceChildren();
+    Stage.pose(state, 0);
+  }
+  const greetings = {
+    pig: ['我就吃了八个红薯。', '你按的哪一层皮？！', '我没放。是领带响。', '要不咱俩换换？'],
+    cat: ['鱼是活的，刚才还是。', '别瞅我，我只买了葱。', '鱼说它晕猪。', '我这鼻子是专业的。'],
+    goose: ['我闻到有人想辞职。', '谁把静音键抠了？', '开个会。就讲两点。', '第一点，开窗。']
+  };
+  const taps = { cat: 0, goose: 0, pig: 0 };
+  function poke(who) {
+    if (!greetings[who]) return;
+    Sound.unlock(); Sound.fx(who);
+    const lines = greetings[who];
+    state.poke = { who, left: 1.44 };
+    Stage.speak(who, lines[taps[who]++ % lines.length], 1.62);
+  }
+
+  function modal(html, subject) {
+    dialog.dataset.subject = subject;
+    dialog.innerHTML = html;
+    if (!dialog.open) dialog.showModal();
+    dialog.querySelector('[autofocus]')?.focus({ preventScroll: true });
+  }
+  function closeDialog() {
+    if (!dialog.open) return;
+    const paused = dialog.dataset.subject === 'pause';
+    dialog.close();
+    dialog.replaceChildren();
+    if (paused) {
+      Sound.unlock();
+      clearInput();
+      $('pause').blur();
+    }
+    lastTime = performance.now();
+  }
+  const closeBtn = `<button class="round dismiss" data-act="close" aria-label="关闭">${Ink.icon('close')}</button>`;
+  function help() {
+    modal(`<div class="panel">
+      <h2 id="dialog-title">保住你的面子</h2>${closeBtn}
+      <p class="aside">从 1 楼坐到 12 楼，别让他们发现！</p>
+      <ul class="how">
+        <li>${Ink.icon('sound')}<span><b>有噪音，按住放。</b> 看到绿色提示，按住空格、鼠标或屏幕。</span></li>
+        <li>${Ink.icon('mute')}<span><b>安静了，快松手。</b> 绿条越短，离安静越近。被抓三次就出局。</span></li>
+        <li>${Ink.icon('fart')}<span><b>屁压别到 100%。</b> 否则电梯还没到，你就先上天了。</span></li>
+        <li>${Ink.icon('trophy')}<span><b>神收尾：</b>放满一半以上，卡在噪音结束前后松手，连放更高分。</span></li>
+      </ul>
+      <button class="action" data-act="start" autofocus>${Ink.icon('play')}开始游戏</button>
+    </div>`, 'help');
+  }
+  function pause() {
+    if (dialog.open || state.mode !== 'ride') return;
+    clearInput();
+    Sound.fart(false); Sound.pause();
+    modal(`<div class="panel">
+      <h2 id="dialog-title">全梯屏息中</h2>
+      <p class="aside">噪音响起时按住，安静时松手。</p>
+      <div class="paper-buttons">
+        <button class="action" data-act="close" autofocus>${Ink.icon('play')}继续游戏</button>
+        <div><button class="plain" data-act="start">${Ink.icon('again')}重新开始</button>
+        <button class="plain" data-act="home">${Ink.icon('home')}回首页</button></div>
+      </div>
+    </div>`, 'pause');
+  }
+  function album() {
+    const rows = Object.entries(Ride.endings).map(([key, end]) => {
+      const got = history[key];
+      return `<button class="ending" data-act="card" data-key="${key}" style="--tint:${end.color}" ${got ? '' : 'disabled'}>
+        ${got ? `<b>${end.title}</b><small>最高 ${got.score} 分</small>` : `<b>${Ink.icon('lock')}未解锁</b><small>${end.hint}</small>`}
+      </button>`;
+    }).join('');
+    modal(`<div class="panel">
+      <h2 id="dialog-title">结局图鉴</h2>${closeBtn}
+      <p class="aside">已集齐 ${Object.keys(history).length} / ${total}　最高分 ${best}</p>
+      <div class="album">${rows}</div>
+      <p class="aside">${Object.keys(history).length ? '点亮的结局可以保存为图片。' : '乘一次电梯，领一张纪念照。'}</p>
+    </div>`, 'album');
+  }
+  const downloadButton = `<button class="plain" data-act="save">${Ink.icon('download')}存图</button>`;
+  function card(key) {
+    activeCard = key;
+    modal(`<h2 class="sr" id="dialog-title">${Ride.endings[key].title}</h2>
+      <div class="souvenir">${Postcard.make(key, history[key])}</div>
+      <div class="result-nav">
+        <button class="plain" data-act="album" autofocus>${Ink.icon('album')}返回图鉴</button>
+        ${downloadButton}<button class="plain" data-act="close">${Ink.icon('close')}关闭</button>
+      </div>`, 'card');
+  }
+  async function download(btn) {
+    const where = dialog.open ? dialog : $('result');
+    const img = where.querySelector('img');
+    btn.disabled = true;
+    try {
+      await Postcard.save(img, dialog.open ? activeCard : state.trip.ended);
+      btn.textContent = '已生成';
+    } catch {
+      btn.textContent = '请截图';
+    }
+    setTimeout(() => { btn.innerHTML = `${Ink.icon('download')}存图`; btn.disabled = false; }, 1200);
+  }
+
+  const replies = {
+    sneeze: ['这喷嚏怎么是热的？', '你鼻子吃蒜了？'],
+    opera: ['姨，谁给你伴的奏？', '高音里有股低音。'],
+    ring: ['你来电还带气味？', '这铃声有点辣眼睛。'],
+    drill: ['楼上在装修肠子？', '这墙消化不太好。'],
+    laugh: ['笑归笑，别漏气。'],
+    dance: ['这舞有股臭脚味。'],
+    snore: ['你用哪儿打的呼？'],
+    cough: ['姨，这咳嗽得挂肛肠科。'],
+    honk: ['你电话里有人放屁。'],
+    fish: ['鱼：放生！现在！'],
+    karaoke: ['谁在用屁股和声？'],
+    alarm: ['超载的都是气吧。']
+  };
+  const cues = {
+    wait: ['mute', '嘘！憋住'], ready: ['mute', '准备…'], go: ['sound', '快放！'], brake: ['mute', '收！'],
+    stop: ['mute', '松手！'], hit: ['warning', '被听见了'], arrive: ['arrow', '到站啦！']
+  };
+  const hints = {
+    wait: '有噪音再按住，安静就松手', danger: '屁压快满了！抓住下一次噪音',
+    go: '按住<span class="on-keys"><kbd>空格</kbd>或鼠标</span><span class="on-touch">屏幕</span>，绿条结束就松手',
+    tip: '快结束时松手，拿「神收尾」！', stop: '快松手，别让他们听到！',
+    hit: '被发现了！等绿色提示再按', arrive: '最后一刻，也别露馅！'
+  };
+  function hud() {
+    const t = state.trip;
+    const alert = t.gas >= 81;
+    const brake = t.loud && t.remaining <= .32 && t.vented >= .23;
+    const cue = t.stun ? 'hit' : brake ? 'brake' : t.loud ? 'go' : t.held ? 'stop' : t.phase === 'arrive' ? 'arrive' : t.preparing ? 'ready' : 'wait';
+    if (cue !== lastCue) {
+      lastCue = game.dataset.cue = cue;
+      setIcon('callIcon', cues[cue][0]); setText('callText', cues[cue][1]);
+      setIcon('releaseIcon', cue === 'go' ? 'fart' : cue === 'hit' ? 'warning' : 'mute');
+    }
+    let hint = 'wait';
+    let label = '先别按';
+    if (t.stun) {
+      hint = 'hit'; label = '别动！';
+    } else if (cue === 'go') {
+      hint = t.floor > 2 ? 'tip' : 'go'; label = t.held ? '噗噗噗…' : '按住放屁';
+    } else if (t.held) {
+      hint = 'stop'; label = '快松手';
+    } else if (cue === 'arrive') hint = 'arrive';
+    else if (alert) hint = 'danger';
+    if (hint !== lastHint) {
+      lastHint = hint;
+      $('tip').innerHTML = hints[hint];
+    }
+    if (game.dataset.hold !== String(t.held)) game.dataset.hold = t.held;
+    setText('releaseText', label);
+    setText('score', Math.round(t.score));
+    setText('floor', `${t.floor} / 12F`);
+    const gas = Math.floor(t.gas);
+    if ($('gauge').ariaValueNow !== String(gas)) {
+      $('gauge').setAttribute('aria-valuenow', gas);
+      $('gauge').dataset.level = alert ? 'danger' : gas > 57 ? 'high' : 'low';
+      setText('percent', gas + '%');
+    }
+    $('fill').style.transform = `scaleX(${t.gas * .01})`;
+    $('remaining').style.transform = `scaleX(${t.ratio})`;
+    if ($('lives').dataset.left !== String(t.lives)) {
+      $('lives').dataset.left = t.lives;
+      $('lives').setAttribute('aria-label', `还有 ${t.lives} 颗心`);
+      Array.from($('lives').children).forEach((el, i) => el.classList.toggle('lost', i >= t.lives));
+    }
+    $('combo').hidden = t.chain < 2;
+    if (t.chain > 1) setText('combo', `${t.chain} 连放！`);
+  }
+  function finish(key) {
+    const t = state.trip;
+    mode('finale');
+    Effects.clear();
+    Sound.stop();
+    Sound.fx(['busted', 'rocket'].includes(key) ? key : 'win');
+    Effects.burst(t.lives && key !== 'rocket' ? 'confetti' : 'star');
+    record = { score: Math.round(t.score), floor: t.floor, combo: t.maxChain, perfect: t.perfect };
+    newBest = record.score > best;
+    if (newBest) best = record.score;
+    if (!history[key] || record.score >= history[key].score) history[key] = record;
+    save();
+    setText('punchline', Ride.endings[key].shout);
+  }
+  function result() {
+    mode('result');
+    $('punchline').hidden = true;
+    $('result').innerHTML = `
+      <div class="souvenir">
+        ${Postcard.make(state.trip.ended, record)}
+        ${newBest ? '<span class="new-best">新纪录</span>' : ''}
+      </div>
+      <button class="action" data-act="start" id="again">${Ink.icon('again')}再来一趟</button>
+      <div class="result-nav">
+        <button class="plain" data-act="home">${Ink.icon('home')}首页</button>
+        <button class="plain" data-act="album">${Ink.icon('album')}图鉴 ${Object.keys(history).length}/${total}</button>
+        ${downloadButton}
+      </div>`;
+  }
+  function handle(event) {
+    const t = state.trip;
+    const e = t.event;
+    switch (event.type) {
+      case 'breath':
+        if ($('speech').hidden) Stage.speak(e.who, e.breath, .94);
+        Sound.fx('breath'); break;
+      case 'noise':
+        Stage.speak(e.who, e.line, e.duration, 'shout');
+        Sound.cover(e.sound, e.duration);
+        if (['sneeze', 'dance', 'fish', 'disco'].includes(e.sound)) Effects.burst(e.sound === 'disco' ? 'confetti' : 'star');
+        break;
+      case 'quiet': Stage.hush(); Stage.setFloor(t.floor); break;
+      case 'caught': {
+        const retorts = t.lives === 2 ? ['谁把摩托骑进来了？', '哪位的裤子响了？', '地板打了个嗝？'] : ['鱼都开始翻白眼了！', '猪先生，您静个音。', '你屁股还带低音炮？'];
+        Stage.speak(t.lives === 2 ? 'goose' : 'cat', retorts[Math.floor(Math.random() * retorts.length)], 1.08, 'angry');
+        Sound.fx('caught'); Effects.burst('star'); Effects.say('露馅！−1 ♥', '#ff788b');
+        break;
+      }
+      case 'combo': {
+        Sound.fx(event.fine ? 'fine' : 'good');
+        Effects.say(`${event.fine ? '神收尾！' : '藏住了！'} +${event.points}`, event.fine ? '#ffed59' : '#ccff8e');
+        const prior = t.deck[t.floor - 2];
+        const lines = replies[prior.sound];
+        if (lines && t.floor % 2 === 0) {
+          const other = prior.who === 'goose' || prior.who === 'fish' ? 'cat' : 'goose';
+          Stage.speak(other, lines[Math.floor(Math.random() * lines.length)], Math.min(1.53, t.remaining - .1));
+        }
+        break;
+      }
+      case 'miss': Effects.say(t.floor === 2 ? '绿色时要按住！' : '错过了…', '#fff'); break;
+      case 'danger': Sound.fx('danger'); break;
+      case 'end': finish(event.key); break;
+    }
+  }
+  function frame(ms) {
+    requestAnimationFrame(frame);
+    if (dialog.open || state.mode === 'result' || document.hidden) { lastTime = ms; return; }
+    if (state.mode === 'home' && ms - lastTime < 1000 / 32) return;
+    const dt = Math.max(0, Math.min((ms - lastTime) / 1000, .16));
+    lastTime = ms;
+    state.now += dt;
+    if (state.mode === 'home') {
+      if (state.poke && (state.poke.left -= dt) <= 0) state.poke = null;
+    } else if (state.mode === 'ride') {
+      const t = state.trip;
+      const events = t.tick(dt, control.space || control.pointer !== null);
+      hud();
+      for (const event of events) handle(event);
+      if (!t.ended) {
+        Sound.fart(t.held && !t.stun, t.gas);
+        Sound.music(t);
+      }
+    } else if (state.mode === 'finale') {
+      state.finale += dt;
+      if (state.finale > (state.trip.ended === 'rocket' ? .8 : .3)) $('punchline').hidden = false;
+      if (state.finale > (Stage.reduced ? 1.28 : 2.41)) { result(); return; }
+    }
+    Stage.pose(state, dt);
+  }
+
+  game.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) {
+      if (e.target === dialog) closeDialog();
+      return;
+    }
+    switch (b.dataset.act || b.id) {
+      case 'start': start(); break;
+      case 'home': home(); break;
+      case 'pause': pause(); break;
+      case 'close': closeDialog(); break;
+      case 'help': help(); break;
+      case 'records': case 'album': album(); break;
+      case 'card': card(b.dataset.key); break;
+      case 'save': download(b); break;
+      case 'audio':
+        soundOff = !soundOff;
+        Sound.unlock(); setSound(); save(); Sound.fx('select');
+        b.blur(); break;
+    }
+  });
+  dialog.addEventListener('cancel', e => { e.preventDefault(); closeDialog(); });
+  game.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || dialog.open || e.target.closest('.topbar')) return;
+    if (state.mode === 'home') {
+      const actor = e.target.closest('.actor');
+      if (actor) poke(actor.id);
+    } else if (state.mode === 'ride' && control.pointer === null) {
+      e.preventDefault();
+      control.pointer = e.pointerId;
+      if (e.isTrusted) game.setPointerCapture(e.pointerId);
+    } else if (state.mode === 'finale' && state.finale > .74) result();
+  });
+  const release = e => { if (e.pointerId === control.pointer) control.pointer = null; };
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+  game.addEventListener('lostpointercapture', release);
+  game.addEventListener('contextmenu', e => { if (state.mode === 'ride') e.preventDefault(); });
+  window.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (dialog.open) {
+      if (dialog.dataset.subject === 'pause' && e.code === 'KeyP' && !e.repeat) closeDialog();
+      return;
+    }
+    if (e.code === 'Escape' || e.code === 'KeyP') {
+      if (!e.repeat) pause();
+      return;
+    }
+    if (e.code !== 'Space' && e.code !== 'Enter') return;
+    const focused = document.activeElement;
+    if (focused instanceof HTMLButtonElement && focused.id !== 'release') return;
+    e.preventDefault();
+    if (e.repeat) return;
+    if (state.mode === 'home' || state.mode === 'result') start();
+    else if (state.mode === 'finale' && state.finale > .74) result();
+    else if (state.mode === 'ride' && e.code === 'Space') control.space = true;
+  });
+  window.addEventListener('keyup', e => { if (e.code === 'Space') control.space = false; });
+  window.addEventListener('blur', pause);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  load(); setSound(); setText('best', best);
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>if (location.protocol === 'file:') document.getElementById('hall').href = '../index.html';</script>
+</body>
+</html>
